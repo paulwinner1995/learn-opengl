@@ -3,7 +3,7 @@
  
 #include <iostream>
  
-void framebuffer_size_callback(GLFWwindow* window, int width, int height);
+void framebufferSizeCallback(GLFWwindow* window, int width, int height);
 void processInput(GLFWwindow *window);
  
 // Константы
@@ -34,7 +34,7 @@ int main()
         return -1;
     }
     glfwMakeContextCurrent(window);
-    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+    glfwSetFramebufferSizeCallback(window, framebufferSizeCallback);
  
     // glad: загрузка всех указателей на OpenGL-функции
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
@@ -71,7 +71,7 @@ void processInput(GLFWwindow *window)
 }
  
 // glfw: всякий раз, когда изменяются размеры окна (пользователем или операционной системой), вызывается данная callback-функция
-void framebuffer_size_callback(GLFWwindow* window, int width, int height)
+void framebufferSizeCallback(GLFWwindow* window, int width, int height)
 {
     // Убеждаемся, что окно просмотра соответствует новым размерам окна. 
 	// Обратите внимание, высота окна на Retina-дисплеях будет значительно больше, чем указано в программе
