@@ -1,0 +1,16 @@
+#ifndef __SHADER_PROGRAM_H__
+#define __SHADER_PROGRAM_H__
+
+#include "Shader.h"
+
+class ShaderProgram {
+private:
+    unsigned int mID;
+public:
+    ShaderProgram(const Shader &vertex, const Shader &fragment);
+    ~ShaderProgram();
+
+    void use();
+};
+
+#endif

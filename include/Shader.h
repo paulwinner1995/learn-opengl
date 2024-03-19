@@ -5,10 +5,10 @@ class Shader {
 public: 
     enum class Type { VERTEX, FRAGMENT };
 
-    Shader(Type type, const char* shaderPath);
+    Shader(const Type type, const char* shaderPath);
     ~Shader();
 
-    bool compile();
+    bool compile() const;
     unsigned int get() const { return mID; };
 
 private:

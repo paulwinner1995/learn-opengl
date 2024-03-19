@@ -7,7 +7,7 @@
 #include <sstream>
 #include <iostream>
 
-Shader::Shader(Shader::Type type, const char* shaderPath) {
+Shader::Shader(const Shader::Type type, const char* shaderPath) {
     std::string   shaderCode;
     std::ifstream shaderFile;
 
@@ -50,7 +50,7 @@ Shader::~Shader() {
     std::cout << "Shader released: " << mID << std::endl; 
 }
 
-bool Shader::compile() {
+bool Shader::compile() const {
     glShaderSource(mID, 1, &mSourceCode, NULL);
     glCompileShader(mID);
 
