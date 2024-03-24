@@ -14,6 +14,6 @@ all: clean build run
 run:
 	./$(EXECUTABLE)
 build:
-	$(COMPILER) $(COMPILER_FLAGS) $(LD_FLAGS) -I./include -I$(INCLUDE) -L$(LIBRARY) $(SRC) $(LIBRARY)/libglfw.3.dylib -o $(EXECUTABLE)
+	$(COMPILER) $(COMPILER_FLAGS) $(LD_FLAGS) -I./src/Include -I$(INCLUDE) -L$(LIBRARY) $(SRC) $(LIBRARY)/libglfw.3.dylib -o $(EXECUTABLE)
 clean: 
 	-rm -R $(BIN)/*

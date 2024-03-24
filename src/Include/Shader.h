@@ -2,10 +2,10 @@
 #define __SHADER_H__
 
 class Shader {
-public: 
+public:
     enum class Type { VERTEX, FRAGMENT };
 
-    Shader(const Type type, const char* shaderPath);
+    Shader(const Type type, const char *shaderPath);
     ~Shader();
 
     bool compile() const;
@@ -13,7 +13,7 @@ public:
 
 private:
     unsigned int mID;
-    const char*  mSourceCode;
+    const char *mSourceCode;
     Shader::Type mType;
 };
 
