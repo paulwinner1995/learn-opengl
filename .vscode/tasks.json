@@ -1,38 +1,15 @@
 {
-    "tasks": [
-        {
-            "type": "cppbuild",
-            "label": "C/C++: g++ сборка активного файла",
-            "command": "/usr/bin/clang++",
-            "args": [
-                "-fdiagnostics-color=always",
-                "-std=c++17",
-                "-g",
-                "-I", "/usr/local/include",
-                "-I", "${workspaceFolder}/include",
-                "-L/usr/local/lib",
-                "${workspaceFolder}/src/*.c",
-                "${workspaceFolder}/src/*.cpp",
-                "/usr/local/lib/libglfw.3.dylib",
-                "-o",
-                "${workspaceFolder}/bin/main",
-                "-framework", "OpenGL",
-                "-framework", "Cocoa",
-                "-framework", "IOKit",
-                "-framework", "CoreVideo",
-                "-framework", "CoreFoundation"
-            ],
-            "options": {
-                "cwd": "${fileDirname}"
-            },
-            "problemMatcher": [
-                "$gcc"
-            ],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            }
-        }
-    ],
-    "version": "2.0.0"
+  "tasks": [
+    {
+      "label": "Build",
+      "type": "shell",
+      "command": "make build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    }
+  ],
+  "version": "2.0.0"
 }
