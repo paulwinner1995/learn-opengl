@@ -1,0 +1,4 @@
+---
+Language: Cpp
+BraceWrapping: 
+  AfterClass: false
