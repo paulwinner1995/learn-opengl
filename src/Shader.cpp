@@ -1,38 +1,15 @@
 #include "Shader.h"
 
 #include <glad/glad.h>
-
-#include <fstream>
 #include <iostream>
-#include <sstream>
-#include <string>
 
-Shader::Shader(const Shader::Type type, const char *shaderPath) {
-  std::string   shaderCode;
-  std::ifstream shaderFile;
+Shader::Shader(const Shader::Type type, const char *sourceCode) : mType{type} {
+  init();
+  compile(sourceCode);
+}
 
-  shaderFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
-
-  try {
-    shaderFile.open(shaderPath);
-
-    std::stringstream shaderStream;
-
-    // Считываем содержимое файловых буферов в потоки
-    shaderStream << shaderFile.rdbuf();
-
-    shaderFile.close();
-
-    // Конвертируем данные из потока в строковые переменные
-    shaderCode = shaderStream.str();
-  } catch (std::ifstream::failure e) {
-    std::cout << "ERROR::SHADER::FILE_NOT_SUCCESFULLY_READ:" << e.code()
-              << std::endl;
-  }
-
-  mSourceCode = shaderCode.c_str();
-
-  switch (type) {
+void Shader::init() {
+  switch (mType) {
   case Type::VERTEX:
     mID = glCreateShader(GL_VERTEX_SHADER);
     break;
@@ -43,8 +20,6 @@ Shader::Shader(const Shader::Type type, const char *shaderPath) {
     std::cout << "ERROR::SHADED::UNSUPPORTED_SHADED_TYPE" << std::endl;
     break;
   }
-
-  mType = type;
 }
 
 Shader::~Shader() {
@@ -52,9 +27,8 @@ Shader::~Shader() {
   std::cout << "Shader released: " << mID << std::endl;
 }
 
-bool Shader::compile() const {
-  std::cout << mSourceCode << std::endl;
-  glShaderSource(mID, 1, &mSourceCode, NULL);
+void Shader::compile(const char *sourceCode) {
+  glShaderSource(mID, 1, &sourceCode, NULL);
   glCompileShader(mID);
 
   // Если есть ошибки компиляции, то выводим информацию о них
@@ -70,9 +44,6 @@ bool Shader::compile() const {
 
     std::cout << "ERROR::SHADER::" << mID << "::COMPILATION_FAILED\n"
               << errorDetail << std::endl;
-
-    return false;
+    // TODO: Throw an error
   }
-
-  return true;
 }

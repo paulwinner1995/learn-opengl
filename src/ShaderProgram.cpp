@@ -6,11 +6,6 @@
 ShaderProgram::ShaderProgram(const Shader &vertex, const Shader &fragment) {
   mID = glCreateProgram();
 
-  if (!(vertex.compile() && fragment.compile())) {
-    // TODO: выбросить ошибку
-    throw -1;
-  }
-
   glAttachShader(mID, vertex.get());
   glAttachShader(mID, fragment.get());
 
