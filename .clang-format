@@ -1,4 +1,8 @@
 ---
 Language: Cpp
+AlignConsecutiveAssignments:
+  Enabled: true
+AlignConsecutiveDeclarations:
+  Enabled: true
 BraceWrapping: 
   AfterClass: false
