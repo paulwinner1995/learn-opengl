@@ -1,0 +1,19 @@
+BIN := bin
+SRC := src/glad.c src/*.cpp
+
+INCLUDE := /usr/local/include
+LIBRARY := /usr/local/lib
+
+COMPILER       := /usr/bin/clang++
+COMPILER_FLAGS := -std=c++17 -g
+LD_FLAGS       := -Wl, -rpath $(LIBRARY)
+
+EXECUTABLE := $(BIN)/main
+
+all: clean build run
+run:
+	./$(EXECUTABLE)
+build:
+	$(COMPILER) $(COMPILER_FLAGS) $(LD_FLAGS) -I./include -I$(INCLUDE) -L$(LIBRARY) $(SRC) $(LIBRARY)/libglfw.3.dylib -o $(EXECUTABLE)
+clean: 
+	-rm -R $(BIN)/*
