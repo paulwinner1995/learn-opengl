@@ -4,32 +4,31 @@
 #include <iostream>
 
 ShaderProgram::ShaderProgram(const Shader &vertex, const Shader &fragment) {
-    mID = glCreateProgram();
+  mID = glCreateProgram();
 
-    if (!(vertex.compile() && fragment.compile())) {
-        // TODO: выбросить ошибку
-        throw -1;
-    }
+  if (!(vertex.compile() && fragment.compile())) {
+    // TODO: выбросить ошибку
+    throw -1;
+  }
 
-    glAttachShader(mID, vertex.get());
-    glAttachShader(mID, fragment.get());
+  glAttachShader(mID, vertex.get());
+  glAttachShader(mID, fragment.get());
 
-    glLinkProgram(mID);
-    // Проверка на наличие ошибок связывания шейдеров
-    int success;
+  glLinkProgram(mID);
+  // Проверка на наличие ошибок связывания шейдеров
+  int success;
 
-    glGetProgramiv(mID, GL_LINK_STATUS, &success);
-    if (!success) {
-        const int bufSize = 512;
-        char      errorDetail[bufSize];
+  glGetProgramiv(mID, GL_LINK_STATUS, &success);
+  if (!success) {
+    const int bufSize = 512;
+    char      errorDetail[bufSize];
 
-        glGetProgramInfoLog(mID, bufSize, NULL, errorDetail);
-        std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << errorDetail << std::endl;
-    }
+    glGetProgramInfoLog(mID, bufSize, NULL, errorDetail);
+    std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n"
+              << errorDetail << std::endl;
+  }
 }
 
 ShaderProgram::~ShaderProgram() {}
- 
-void ShaderProgram::use() {
-    glUseProgram(mID);
-}
+
+void ShaderProgram::use() { glUseProgram(mID); }

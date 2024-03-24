@@ -5,12 +5,13 @@
 
 class ShaderProgram {
 private:
-    unsigned int mID;
-public:
-    ShaderProgram(const Shader &vertex, const Shader &fragment);
-    ~ShaderProgram();
+  unsigned int mID;
 
-    void use();
+public:
+  ShaderProgram(const Shader &vertex, const Shader &fragment);
+  ~ShaderProgram();
+
+  void use();
 };
 
 #endif
