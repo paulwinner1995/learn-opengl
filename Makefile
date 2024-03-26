@@ -1,4 +1,5 @@
 BIN := bin
+OBJ := obj
 SRC := src/glad.c src/*.cpp
 
 INCLUDE := /usr/local/include
@@ -10,10 +11,13 @@ LD_FLAGS       := -Wl, -rpath $(LIBRARY)
 
 EXECUTABLE := $(BIN)/main
 
-all: clean build run
+all: clean folders build run
 run:
 	./$(EXECUTABLE)
 build:
 	$(COMPILER) $(COMPILER_FLAGS) $(LD_FLAGS) -I./src/Include -I$(INCLUDE) -L$(LIBRARY) $(SRC) $(LIBRARY)/libglfw.3.dylib -o $(EXECUTABLE)
 clean: 
-	-rm -R $(BIN)/*
+	-rm -R $(BIN) $(OBJ)
+# Create output folders if not exist
+folders:
+	mkdir -p $(OBJ) $(BIN)
