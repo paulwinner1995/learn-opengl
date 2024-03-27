@@ -3,10 +3,10 @@
 // clang-format on
 #include <GLFW/glfw3.h>
 
-#include "Primitives/vertex.h"
+#include "primitives/Vertex.h"
 #include "shaders/Shader.h"
 #include "shaders/ShaderProgram.h"
-#include "Shapes/triangle.h"
+#include "shapes/Triangle.h"
 
 #include <fstream>
 #include <iostream>

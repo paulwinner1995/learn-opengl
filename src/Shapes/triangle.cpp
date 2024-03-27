@@ -1,4 +1,4 @@
-#include "Shapes/triangle.h"
+#include "shapes/Triangle.h"
 
 #include <glad/glad.h>
 #include <iostream>
