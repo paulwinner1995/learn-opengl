@@ -18,13 +18,8 @@ OBJECTS := $(OBJ_DIR)/glad.o \
 CXX_FLAGS := -std=c++17 -g
 CXX_FLAGS += $(addprefix -I, $(INCLUDE))
 #
-all: clean dirs build run
-#
 run: build
 	./$(EXEC)
-#
-clean: 
-	-rm -R $(BIN_DIR) $(OBJ_DIR)
 #
 build: dirs compile linkage
 #
@@ -35,6 +30,9 @@ linkage: compile
 #
 dirs:
 	mkdir -p $(BIN_DIR) $(addprefix $(OBJ_DIR)/, $(MODULES)) 
+#
+clean: 
+	-rm -R $(BIN_DIR) $(OBJ_DIR)
 #
 $(OBJ_DIR)/glad.o: $(SRC_DIR)/glad.c
 	$(CC) -c $< -o $@
