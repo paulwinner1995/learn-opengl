@@ -2,12 +2,15 @@ BIN := bin
 OBJ := obj
 SRC := src/glad.c src/*.cpp
 
-INCLUDE := /usr/local/include
+INCLUDE := /usr/local/include ./include
 LIBRARY := /usr/local/lib
 
-COMPILER       := /usr/bin/clang++
-COMPILER_FLAGS := -std=c++17 -g
-LD_FLAGS       := -Wl, -rpath $(LIBRARY)
+CXX       := /usr/bin/clang++
+CXX_FLAGS := -std=c++17 -g
+CXX_FLAGS += $(addprefix -I, $(INCLUDE))
+CXX_FLAGS += $(addprefix -L, $(LIBRARY))
+
+LD_FLAGS := -Wl, -rpath $(LIBRARY)
 
 EXECUTABLE := $(BIN)/main
 
@@ -15,7 +18,7 @@ all: clean folders build run
 run:
 	./$(EXECUTABLE)
 build:
-	$(COMPILER) $(COMPILER_FLAGS) $(LD_FLAGS) -I./src/Include -I$(INCLUDE) -L$(LIBRARY) $(SRC) $(LIBRARY)/libglfw.3.dylib -o $(EXECUTABLE)
+	$(CXX) $(CXX_FLAGS) $(LD_FLAGS) $(SRC) $(LIBRARY)/libglfw.3.dylib -o $(EXECUTABLE)
 clean: 
 	-rm -R $(BIN) $(OBJ)
 # Create output folders if not exist
