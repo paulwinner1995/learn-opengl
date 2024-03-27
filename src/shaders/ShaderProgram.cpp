@@ -1,4 +1,4 @@
-#include "ShaderProgram.h"
+#include "shaders/ShaderProgram.h"
 
 #include <glad/glad.h>
 #include <iostream>

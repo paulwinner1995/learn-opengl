@@ -1,7 +1,7 @@
 #ifndef __SHADER_PROGRAM_H__
 #define __SHADER_PROGRAM_H__
 
-#include "Shader.h"
+#include "shaders/Shader.h"
 
 class ShaderProgram {
 private:

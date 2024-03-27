@@ -3,8 +3,8 @@
 // clang-format on
 #include <GLFW/glfw3.h>
 
-#include "Shader.h"
-#include "ShaderProgram.h"
+#include "shaders/Shader.h"
+#include "shaders/ShaderProgram.h"
 
 #include <fstream>
 #include <iostream>
@@ -142,6 +142,7 @@ void framebufferSizeCallback(GLFWwindow *window, int width, int height) {
   // Обратите внимание, высота окна на Retina-дисплеях будет значительно больше,
   // чем указано в программе
   glViewport(0, 0, width, height);
+  std::cout << "test";
 }
 
 void loadSourceCode(const char *filePath, std::string &sourceCode) {
