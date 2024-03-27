@@ -3,8 +3,10 @@
 // clang-format on
 #include <GLFW/glfw3.h>
 
+#include "primitives/Vertex.h"
 #include "shaders/Shader.h"
 #include "shaders/ShaderProgram.h"
+#include "shapes/Triangle.h"
 
 #include <fstream>
 #include <iostream>
@@ -50,47 +52,24 @@ int main() {
   }
 
   std::string vertShader;
-  std::string fragShader;
+  std::string orangeShader;
+  std::string yellowShader;
 
   loadSourceCode("assets/shaders/shader.vert", vertShader);
-  loadSourceCode("assets/shaders/shader.frag", fragShader);
+  loadSourceCode("assets/shaders/orange.frag", orangeShader);
+  loadSourceCode("assets/shaders/yellow.frag", yellowShader);
 
-  ShaderProgram program(Shader(Shader::Type::VERTEX, vertShader.c_str()),
-                        Shader(Shader::Type::FRAGMENT, fragShader.c_str()));
+  auto vertexShaded = Shader(Shader::Type::VERTEX, vertShader.c_str());
 
-  // Указывание вершин (и буферов) и настройка вершинных атрибутов
-  float vertices[] = {
-      -0.5f, -0.5f, 0.0f, // левая вершина
-      0.5f,  -0.5f, 0.0f, // правая вершина
-      0.0f,  0.5f,  0.0f  // верхняя вершина
-  };
+  ShaderProgram orange(vertexShaded,
+                       Shader(Shader::Type::FRAGMENT, orangeShader.c_str()));
+  ShaderProgram yellow(vertexShaded,
+                       Shader(Shader::Type::FRAGMENT, yellowShader.c_str()));
 
-  unsigned int VBO, VAO;
-  glGenVertexArrays(1, &VAO);
-  glGenBuffers(1, &VBO);
-
-  // Сначала связываем объект вершинного массива, затем связываем и
-  // устанавливаем вершинный буфер(ы), и затем конфигурируем вершинный
-  // атрибут(ы)
-  glBindVertexArray(VAO);
-
-  glBindBuffer(GL_ARRAY_BUFFER, VBO);
-  glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-
-  glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void *)0);
-  glEnableVertexAttribArray(0);
-
-  // Обратите внимание, что данное действие разрешено, вызов
-  // glVertexAttribPointer() зарегистрировал VBO как привязанный вершинный
-  // буферный объект для вершинного атрибута, так что после этого мы можем
-  // спокойно выполнить отвязку
-  glBindBuffer(GL_ARRAY_BUFFER, 0);
-
-  // Вы можете отменить привязку VAO после этого, чтобы другие вызовы VAO
-  // случайно не изменили этот VAO (но подобное довольно редко случается).
-  // Модификация других VAO требует вызова glBindVertexArray(), поэтому мы
-  // обычно не снимаем привязку VAO (или VBO), когда это не требуется напрямую
-  glBindVertexArray(0);
+  Triangle triangle1(Vertex(-0.8f, 0.8f), Vertex(-0.6f, 0.4f),
+                     Vertex(-0.1f, 0.7f));
+  Triangle triangle2(Vertex(0.1f, -0.8f), Vertex(0.3f, 0.2f),
+                     Vertex(0.8f, -0.5f));
 
   // Раскомментируйте следующую строку для отрисовки полигонов в режиме каркаса
   // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
@@ -104,14 +83,10 @@ int main() {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    program.use();
-    /*
-     поскольку у нас есть только один VAO, то нет необходимости связывать его
-     каждый раз (но мы сделаем это, чтобы всё было немного организованнее)
-     */
-    glBindVertexArray(VAO);
-    glDrawArrays(GL_TRIANGLES, 0, 3);
-
+    orange.use();
+    triangle1.draw();
+    yellow.use();
+    triangle2.draw();
     // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
     // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
     // т.п.)
@@ -119,10 +94,6 @@ int main() {
     glfwPollEvents();
   }
 
-  // Опционально: освобождаем все ресурсы, как только они выполнили свое
-  // предназначение
-  glDeleteVertexArrays(1, &VAO);
-  glDeleteBuffers(1, &VBO);
   // glfw: завершение, освобождение всех ранее задействованных GLFW-ресурсов
   glfwTerminate();
   return 0;

@@ -7,22 +7,19 @@ LIBRARY := /usr/local/lib
 #
 EXEC    := $(BIN_DIR)/main
 DEPS    := $(LIBRARY)/libglfw.3.dylib
-MODULES := shaders
+MODULES := primitives shaders shapes
 OBJECTS := $(OBJ_DIR)/glad.o \
   $(OBJ_DIR)/main.o\
+  $(OBJ_DIR)/primitives/Vertex.o \
   $(OBJ_DIR)/shaders/Shader.o \
-  $(OBJ_DIR)/shaders/ShaderProgram.o
+  $(OBJ_DIR)/shaders/ShaderProgram.o \
+  $(OBJ_DIR)/shapes/Triangle.o
 #
 CXX_FLAGS := -std=c++17 -g
 CXX_FLAGS += $(addprefix -I, $(INCLUDE))
 #
-all: clean dirs build run
-#
 run: build
 	./$(EXEC)
-#
-clean: 
-	-rm -R $(BIN_DIR) $(OBJ_DIR)
 #
 build: dirs compile linkage
 #
@@ -34,12 +31,21 @@ linkage: compile
 dirs:
 	mkdir -p $(BIN_DIR) $(addprefix $(OBJ_DIR)/, $(MODULES)) 
 #
+clean: 
+	-rm -R $(BIN_DIR) $(OBJ_DIR)
+#
 $(OBJ_DIR)/glad.o: $(SRC_DIR)/glad.c
 	$(CC) -c $< -o $@
 #
 $(OBJ_DIR)/main.o: $(SRC_DIR)/main.cpp \
+  $(HEADERS)/primitives/Vertex.h \
   $(HEADERS)/shaders/Shader.h \
-  $(HEADERS)/shaders/ShaderProgram.h 
+  $(HEADERS)/shaders/ShaderProgram.h \
+  $(HEADERS)/shapes/Triangle.h
+	$(CXX) $(CXX_FLAGS) -c $< -o $@
+#
+$(OBJ_DIR)/primitives/Vertex.o: $(SRC_DIR)/primitives/Vertex.cpp \
+  $(HEADERS)/primitives/Vertex.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
 #
 $(OBJ_DIR)/shaders/Shader.o: $(SRC_DIR)/shaders/Shader.cpp \
@@ -48,4 +54,9 @@ $(OBJ_DIR)/shaders/Shader.o: $(SRC_DIR)/shaders/Shader.cpp \
 #
 $(OBJ_DIR)/shaders/ShaderProgram.o: $(SRC_DIR)/shaders/ShaderProgram.cpp \
   $(HEADERS)/shaders/ShaderProgram.h
+	$(CXX) $(CXX_FLAGS) -c $< -o $@
+#
+$(OBJ_DIR)/shapes/Triangle.o: $(SRC_DIR)/shapes/Triangle.cpp \
+  $(HEADERS)/shapes/Triangle.h \
+  $(HEADERS)/primitives/Vertex.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
