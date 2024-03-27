@@ -52,13 +52,19 @@ int main() {
   }
 
   std::string vertShader;
-  std::string fragShader;
+  std::string orangeShader;
+  std::string yellowShader;
 
   loadSourceCode("assets/shaders/shader.vert", vertShader);
-  loadSourceCode("assets/shaders/shader.frag", fragShader);
+  loadSourceCode("assets/shaders/orange.frag", orangeShader);
+  loadSourceCode("assets/shaders/yellow.frag", yellowShader);
 
-  ShaderProgram program(Shader(Shader::Type::VERTEX, vertShader.c_str()),
-                        Shader(Shader::Type::FRAGMENT, fragShader.c_str()));
+  auto vertexShaded = Shader(Shader::Type::VERTEX, vertShader.c_str());
+
+  ShaderProgram orange(vertexShaded,
+                       Shader(Shader::Type::FRAGMENT, orangeShader.c_str()));
+  ShaderProgram yellow(vertexShaded,
+                       Shader(Shader::Type::FRAGMENT, yellowShader.c_str()));
 
   Triangle triangle1(Vertex(-0.8f, 0.8f), Vertex(-0.6f, 0.4f),
                      Vertex(-0.1f, 0.7f));
@@ -77,8 +83,9 @@ int main() {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    program.use();
+    orange.use();
     triangle1.draw();
+    yellow.use();
     triangle2.draw();
     // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
     // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
