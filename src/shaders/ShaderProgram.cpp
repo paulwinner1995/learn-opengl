@@ -27,3 +27,13 @@ ShaderProgram::ShaderProgram(const Shader &vertex, const Shader &fragment) {
 ShaderProgram::~ShaderProgram() {}
 
 void ShaderProgram::use() { glUseProgram(mID); }
+
+void ShaderProgram::setUniformVariable(const char *name, float value) {
+  int uniformLocation = glGetUniformLocation(mID, name);
+
+  if (uniformLocation != -1) {
+    glUniform1f(uniformLocation, value);
+  } else {
+    std::cout << "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND" << std::endl;
+  }
+}

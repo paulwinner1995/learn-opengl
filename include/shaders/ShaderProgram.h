@@ -12,6 +12,7 @@ public:
   ~ShaderProgram();
 
   void use();
+  void setUniformVariable(const char *name, float value);
 };
 
 #endif
