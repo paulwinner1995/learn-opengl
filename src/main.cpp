@@ -76,7 +76,6 @@ int main() {
     glClear(GL_COLOR_BUFFER_BIT);
 
     program.use();
-    program.setUniformVariable("hShift", 0.2f);
     triangle.draw();
     // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
     // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
