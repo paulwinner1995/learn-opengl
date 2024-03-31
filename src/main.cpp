@@ -52,24 +52,16 @@ int main() {
   }
 
   std::string vertShader;
-  std::string orangeShader;
-  std::string yellowShader;
+  std::string fragShader;
 
   loadSourceCode("assets/shaders/shader.vert", vertShader);
-  loadSourceCode("assets/shaders/orange.frag", orangeShader);
-  loadSourceCode("assets/shaders/yellow.frag", yellowShader);
+  loadSourceCode("assets/shaders/shader.frag", fragShader);
 
-  auto vertexShaded = Shader(Shader::Type::VERTEX, vertShader.c_str());
+  ShaderProgram program(Shader(Shader::Type::VERTEX, vertShader.c_str()),
+                        Shader(Shader::Type::FRAGMENT, fragShader.c_str()));
 
-  ShaderProgram orange(vertexShaded,
-                       Shader(Shader::Type::FRAGMENT, orangeShader.c_str()));
-  ShaderProgram yellow(vertexShaded,
-                       Shader(Shader::Type::FRAGMENT, yellowShader.c_str()));
-
-  Triangle triangle1(Vertex(-0.8f, 0.8f), Vertex(-0.6f, 0.4f),
-                     Vertex(-0.1f, 0.7f));
-  Triangle triangle2(Vertex(0.1f, -0.8f), Vertex(0.3f, 0.2f),
-                     Vertex(0.8f, -0.5f));
+  Triangle triangle(Vertex(-0.5f, -0.5f), Vertex(0.5f, -0.5f),
+                    Vertex(0.0f, 0.5f));
 
   // Раскомментируйте следующую строку для отрисовки полигонов в режиме каркаса
   // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
@@ -83,10 +75,8 @@ int main() {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    orange.use();
-    triangle1.draw();
-    yellow.use();
-    triangle2.draw();
+    program.use();
+    triangle.draw();
     // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
     // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
     // т.п.)
