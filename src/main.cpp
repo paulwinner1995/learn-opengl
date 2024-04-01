@@ -6,7 +6,8 @@
 #include "primitives/Vertex.h"
 #include "shaders/Shader.h"
 #include "shaders/ShaderProgram.h"
-#include "shapes/Triangle.h"
+// #include "shapes/Triangle.h"
+#include "shapes/Rectangle.h"
 
 #include <fstream>
 #include <iostream>
@@ -60,9 +61,10 @@ int main() {
   ShaderProgram program(Shader(Shader::Type::VERTEX, vertShader.c_str()),
                         Shader(Shader::Type::FRAGMENT, fragShader.c_str()));
 
-  Triangle triangle(Vertex(-0.5f, -0.5f), Vertex(0.5f, -0.5f),
-                    Vertex(0.0f, 0.5f));
-  triangle.init();
+  Rectangle shape(Vertex(), 1.0f, 1.0f);
+  // Triangle triangle(Vertex(-0.5f, -0.5f), Vertex(0.5f, -0.5f),
+  //                   Vertex(0.0f, 0.5f));
+  shape.init();
 
   // Раскомментируйте следующую строку для отрисовки полигонов в режиме каркаса
   // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
@@ -77,7 +79,7 @@ int main() {
     glClear(GL_COLOR_BUFFER_BIT);
 
     program.use();
-    triangle.draw();
+    shape.draw();
     // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
     // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
     // т.п.)
