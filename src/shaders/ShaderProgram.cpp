@@ -26,7 +26,7 @@ ShaderProgram::ShaderProgram(const Shader &vertex, const Shader &fragment) {
 
 ShaderProgram::~ShaderProgram() {}
 
-void ShaderProgram::use() { glUseProgram(mID); }
+void ShaderProgram::apply() { glUseProgram(mID); }
 
 void ShaderProgram::setUniformVariable(const char *name, float value) {
   int uniformLocation = glGetUniformLocation(mID, name);

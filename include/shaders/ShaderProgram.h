@@ -11,7 +11,7 @@ public:
   ShaderProgram(const Shader &vertex, const Shader &fragment);
   ~ShaderProgram();
 
-  void use();
+  void apply();
   void setUniformVariable(const char *name, float value);
 };
 

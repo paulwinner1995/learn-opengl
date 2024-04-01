@@ -78,7 +78,7 @@ int main() {
     glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    program.use();
+    program.apply();
     shape.draw();
     // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
     // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
