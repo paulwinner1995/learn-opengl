@@ -12,16 +12,10 @@ Triangle::Triangle(const Vertex &a, const Vertex &b, const Vertex &c): mVertices
 }
 // clang-format on
 
-Triangle::~Triangle() {
-  // Release resources
-  glDeleteVertexArrays(1, &mVAO);
-  glDeleteBuffers(1, &mVBO);
-  std::cout << "Released VAO=" << mVAO << "; VBO=" << mVBO << std::endl;
-}
+Triangle::~Triangle() { std::cout << "Release triangle" << std::endl; }
 
 void Triangle::init() {
-  glGenVertexArrays(1, &mVAO);
-  glGenBuffers(1, &mVBO);
+  Shape::init();
   // Bind vertex array object
   glBindVertexArray(mVAO);
   // Bind vertex buffer and fill it with vertex data

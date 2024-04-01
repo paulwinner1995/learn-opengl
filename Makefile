@@ -13,6 +13,7 @@ OBJECTS := $(OBJ_DIR)/glad.o \
   $(OBJ_DIR)/primitives/Vertex.o \
   $(OBJ_DIR)/shaders/Shader.o \
   $(OBJ_DIR)/shaders/ShaderProgram.o \
+	$(OBJ_DIR)/shapes/Shape.o \
   $(OBJ_DIR)/shapes/Triangle.o
 #
 CXX_FLAGS := -std=c++17 -g
@@ -54,6 +55,10 @@ $(OBJ_DIR)/shaders/Shader.o: $(SRC_DIR)/shaders/Shader.cpp \
 #
 $(OBJ_DIR)/shaders/ShaderProgram.o: $(SRC_DIR)/shaders/ShaderProgram.cpp \
   $(HEADERS)/shaders/ShaderProgram.h
+	$(CXX) $(CXX_FLAGS) -c $< -o $@
+#
+$(OBJ_DIR)/shapes/Shape.o: $(SRC_DIR)/shapes/Shape.cpp \
+  $(HEADERS)/shapes/Shape.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
 #
 $(OBJ_DIR)/shapes/Triangle.o: $(SRC_DIR)/shapes/Triangle.cpp \

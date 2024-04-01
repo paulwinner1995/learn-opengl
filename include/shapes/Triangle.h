@@ -6,9 +6,7 @@
 
 class Triangle : public Shape {
 private:
-  const float  mVertices[9];
-  unsigned int mVAO; // Vertex array object
-  unsigned int mVBO; // Vertex buffer object
+  const float mVertices[9];
 
 public:
   Triangle(const Vertex &a, const Vertex &b, const Vertex &c);

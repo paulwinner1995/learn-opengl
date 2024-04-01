@@ -3,10 +3,13 @@
 
 class Shape {
 protected:
-  Shape() {};
+  unsigned int mVAO; // Vertex array object
+  unsigned int mVBO; // Vertex buffer object
+protected:
+  Shape(){};
 
 public:
-  virtual ~Shape() {};
+  virtual ~Shape();
   virtual void init() = 0;
   virtual void draw() = 0;
 };
