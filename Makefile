@@ -57,6 +57,7 @@ $(OBJ_DIR)/shaders/ShaderProgram.o: $(SRC_DIR)/shaders/ShaderProgram.cpp \
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
 #
 $(OBJ_DIR)/shapes/Triangle.o: $(SRC_DIR)/shapes/Triangle.cpp \
+  $(HEADERS)/shapes/Shape.h \
   $(HEADERS)/shapes/Triangle.h \
   $(HEADERS)/primitives/Vertex.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@

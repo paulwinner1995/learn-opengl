@@ -62,6 +62,7 @@ int main() {
 
   Triangle triangle(Vertex(-0.5f, -0.5f), Vertex(0.5f, -0.5f),
                     Vertex(0.0f, 0.5f));
+  triangle.init();
 
   // Раскомментируйте следующую строку для отрисовки полигонов в режиме каркаса
   // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);

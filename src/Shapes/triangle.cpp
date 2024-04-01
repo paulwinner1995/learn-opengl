@@ -9,7 +9,6 @@ Triangle::Triangle(const Vertex &a, const Vertex &b, const Vertex &c): mVertices
     b.x, b.y, b.z, 
     c.x, c.y, b.z
 } {
-  init();
 }
 // clang-format on
 
