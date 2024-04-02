@@ -11,14 +11,16 @@ BufferGeometry::BufferGeometry(
     const std::initializer_list<Vertex>       &vertices,
     const std::initializer_list<unsigned int> &indices)
     : BufferGeometry(vertices.size(), indices.size()) {
-  // Populate buffer with vertices
+  // Populate buffer with vertex attributes
   const unsigned int step = VERTEX_SIZE;
   unsigned int       x = 0, y = 1, z = 2;
 
   for (const auto &vertex : vertices) {
-    mBuf[x] = vertex.x;
-    mBuf[y] = vertex.y;
-    mBuf[z] = vertex.z;
+    const auto &position = vertex.getPosition();
+
+    mBuf[x] = position.getX();
+    mBuf[y] = position.getY();
+    mBuf[z] = position.getZ();
 
     x += step, y += step, z += step;
   }

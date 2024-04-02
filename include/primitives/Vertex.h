@@ -1,14 +1,16 @@
 #ifndef __VERTEX_H__
 #define __VERTEX_H__
 
-class Vertex {
-public:
-  const float x;
-  const float y;
-  const float z;
+#include "math/Vector.h"
 
-  Vertex(const float x = 0.0f, const float y = 0.0f, const float z = 0.0f);
+class Vertex {
+private:
+  const Vector mPosition;
+
+public:
+  Vertex(const Vector &position = Vector());
   ~Vertex();
+  const Vector &getPosition() const { return mPosition; }
 };
 
 #endif

@@ -4,6 +4,7 @@
 #include <GLFW/glfw3.h>
 
 #include "geometry/BufferGeometry.h"
+#include "math/Vector.h"
 #include "primitives/Vertex.h"
 #include "shaders/Shader.h"
 #include "shaders/ShaderProgram.h"
@@ -64,9 +65,10 @@ int main() {
   //     {Vertex(-0.5f, -0.5f), Vertex(0.5f, -0.5f), Vertex(0.0f, 0.5f)},
   //     {0, 1, 2});
   // triangle.init();
-  BufferGeometry rectangle({Vertex(-0.5f, 0.5f), Vertex(0.5f, 0.5f),
-                            Vertex(0.5f, -0.5f), Vertex(-0.5f, -0.5f)},
-                           {0, 1, 2, 0, 3, 2});
+  BufferGeometry rectangle(
+      {Vertex(Vector(-0.5f, 0.5f)), Vertex(Vector(0.5f, 0.5f)),
+       Vertex(Vector(0.5f, -0.5f)), Vertex(Vector(-0.5f, -0.5f))},
+      {0, 1, 2, 0, 3, 2});
   rectangle.init();
 
   // Раскомментируйте следующую строку для отрисовки полигонов в режиме каркаса
