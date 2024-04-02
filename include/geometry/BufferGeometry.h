@@ -1,0 +1,35 @@
+#ifndef __BUFFER_GEOMETRY_H__
+#define __BUFFER_GEOMETRY_H__
+
+#include "primitives/Vertex.h"
+#include <glad/glad.h>
+#include <initializer_list>
+#include <iostream>
+
+class BufferGeometry {
+private:
+  static const unsigned int VERTEX_SIZE = 3;
+
+  const unsigned int mNumOfVertices;
+  const unsigned int mBufLength;
+  const unsigned int mIndicesLength;
+  float             *mBuf;
+  unsigned int      *mIndices;
+  unsigned int       mVAO; // Vertex array object
+  unsigned int       mVBO; // Vertex buffer object
+  unsigned int       mEBO; // Element buffer object
+
+private:
+  BufferGeometry(int vertices, int indices);
+  void printVertices();
+
+public:
+  BufferGeometry(const std::initializer_list<Vertex>       &vertices,
+                 const std::initializer_list<unsigned int> &indices);
+  ~BufferGeometry();
+
+  void init();
+  void draw();
+};
+
+#endif
