@@ -5,6 +5,7 @@
 
 #include "geometry/BufferGeometry.h"
 #include "math/Vector.h"
+#include "primitives/TexCoords.h"
 #include "primitives/Vertex.h"
 #include "shaders/Shader.h"
 #include "shaders/ShaderProgram.h"
@@ -61,15 +62,16 @@ int main() {
   ShaderProgram program(Shader(Shader::Type::VERTEX, vertShader.c_str()),
                         Shader(Shader::Type::FRAGMENT, fragShader.c_str()));
 
-  // BufferGeometry triangle(
-  //     {Vertex(-0.5f, -0.5f), Vertex(0.5f, -0.5f), Vertex(0.0f, 0.5f)},
-  //     {0, 1, 2});
-  // triangle.init();
-  BufferGeometry rectangle(
-      {Vertex(Vector(-0.5f, 0.5f)), Vertex(Vector(0.5f, 0.5f)),
-       Vertex(Vector(0.5f, -0.5f)), Vertex(Vector(-0.5f, -0.5f))},
-      {0, 1, 2, 0, 3, 2});
-  rectangle.init();
+  BufferGeometry triangle({Vertex(Vector(-0.5f, -0.5f)),
+                           Vertex(Vector(0.5f, -0.5f), TexCoords(1.0f)),
+                           Vertex(Vector(0.0f, 0.5f), TexCoords(0.5f, 1.0f))},
+                          {0, 1, 2});
+  triangle.init();
+  // BufferGeometry rectangle(
+  //     {Vertex(Vector(-0.5f, 0.5f)), Vertex(Vector(0.5f, 0.5f)),
+  //      Vertex(Vector(0.5f, -0.5f)), Vertex(Vector(-0.5f, -0.5f))},
+  //     {0, 1, 2, 0, 3, 2});
+  // rectangle.init();
 
   // Раскомментируйте следующую строку для отрисовки полигонов в режиме каркаса
   // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
@@ -84,7 +86,7 @@ int main() {
     glClear(GL_COLOR_BUFFER_BIT);
 
     program.apply();
-    rectangle.draw();
+    triangle.draw();
     // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
     // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
     // т.п.)

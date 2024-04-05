@@ -1,7 +1,7 @@
 #include "geometry/BufferGeometry.h"
 
 BufferGeometry::BufferGeometry(int vertices, int indices)
-    : mNumOfVertices(vertices), mBufLength(vertices * VERTEX_SIZE),
+    : mNumOfVertices(vertices), mBufLength(vertices * ATTRIBUTES_LENGTH),
       mIndicesLength(indices) {
   mBuf     = new float[mBufLength];
   mIndices = new unsigned int[mIndicesLength];
@@ -12,10 +12,14 @@ BufferGeometry::BufferGeometry(
     const std::initializer_list<unsigned int> &indices)
     : BufferGeometry(vertices.size(), indices.size()) {
   // Populate buffer with vertex attributes
-  const unsigned int step = VERTEX_SIZE;
-  unsigned int       x = 0, y = 1, z = 2;
+  const unsigned int step      = ATTRIBUTES_LENGTH;
+  const unsigned int texOffset = POS_LENGHT;
+
+  unsigned int x = 0, y = x + 1, z = y + 1;
+  unsigned int s = texOffset, t = s + 1;
 
   for (const auto &vertex : vertices) {
+    // Populate vertex position data
     const auto &position = vertex.getPosition();
 
     mBuf[x] = position.getX();
@@ -23,6 +27,13 @@ BufferGeometry::BufferGeometry(
     mBuf[z] = position.getZ();
 
     x += step, y += step, z += step;
+    // Populate texture coordinates data
+    const auto &texCoords = vertex.getTexCoords();
+
+    mBuf[s] = texCoords.getS();
+    mBuf[t] = texCoords.getT();
+
+    s += step, t += step;
   }
   // Populate indexes
   unsigned int i = 0;
@@ -54,10 +65,14 @@ void BufferGeometry::init() {
   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mEBO);
   glBufferData(GL_ELEMENT_ARRAY_BUFFER, mIndicesLength * sizeof(int), mIndices,
                GL_STATIC_DRAW);
-  // Configure vertex attribute pointer
-  glVertexAttribPointer(0, VERTEX_SIZE, GL_FLOAT, GL_FALSE,
-                        VERTEX_SIZE * sizeof(float), (void *)0);
+  const auto step = ATTRIBUTES_LENGTH * sizeof(float);
+  // Configure vertex position pointer
+  glVertexAttribPointer(0, POS_LENGHT, GL_FLOAT, GL_FALSE, step, (void *)0);
   glEnableVertexAttribArray(0);
+  // Configure texture coordinates pointer
+  glVertexAttribPointer(1, TEX_LENGTH, GL_FLOAT, GL_FALSE, step,
+                        (void *)(POS_LENGHT * sizeof(float)));
+  glEnableVertexAttribArray(1);
   // Unbind vertex buffer object
   glBindBuffer(GL_ARRAY_BUFFER, 0);
   // Unbind vertex array object
@@ -65,6 +80,7 @@ void BufferGeometry::init() {
   // Unbind element buffer object
   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 }
+
 void BufferGeometry::draw() {
   glBindVertexArray(mVAO);
   glDrawElements(GL_TRIANGLES, mIndicesLength, GL_UNSIGNED_INT, 0);
@@ -72,7 +88,7 @@ void BufferGeometry::draw() {
 }
 
 void BufferGeometry::printVertices() {
-  const unsigned int step = VERTEX_SIZE;
+  const unsigned int step = ATTRIBUTES_LENGTH;
   unsigned int       x = 0, y = 1, z = 2;
 
   for (int i = 0; i < mNumOfVertices; i++) {

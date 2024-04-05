@@ -42,12 +42,14 @@ $(OBJ_DIR)/main.o: $(SRC_DIR)/main.cpp \
   $(HEADERS)/geometry/BufferGeometry.h \
   $(HEADERS)/math/Vector.h \
   $(HEADERS)/primitives/Vertex.h \
+  $(HEADERS)/primitives/TexCoords.h \
   $(HEADERS)/shaders/Shader.h \
   $(HEADERS)/shaders/ShaderProgram.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
 #
 $(OBJ_DIR)/primitives/Vertex.o: $(SRC_DIR)/primitives/Vertex.cpp \
   $(HEADERS)/primitives/Vertex.h \
+  $(HEADERS)/primitives/TexCoords.h \
   $(HEADERS)/math/Vector.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
 #
@@ -63,6 +65,7 @@ $(OBJ_DIR)/geometry/BufferGeometry.o: $(SRC_DIR)/geometry/BufferGeometry.cpp \
   $(HEADERS)/geometry/BufferGeometry.h \
   $(HEADERS)/primitives/Vertex.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
+#
 $(OBJ_DIR)/math/Vector.o: $(SRC_DIR)/math/Vector.cpp \
   $(HEADERS)/math/Vector.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
