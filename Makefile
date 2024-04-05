@@ -9,7 +9,7 @@ LIBRARY := /usr/local/lib
 #
 EXEC    := $(BIN_DIR)/main
 DEPS    := $(LIBRARY)/libglfw.3.dylib
-MODULES := geometry lib math primitives shaders
+MODULES := geometry lib math primitives shaders texture
 OBJECTS := $(OBJ_DIR)/lib/glad.o \
   $(OBJ_DIR)/lib/std_image.o \
   $(OBJ_DIR)/main.o \
@@ -17,7 +17,8 @@ OBJECTS := $(OBJ_DIR)/lib/glad.o \
   $(OBJ_DIR)/math/Vector.o \
   $(OBJ_DIR)/primitives/Vertex.o \
   $(OBJ_DIR)/shaders/Shader.o \
-  $(OBJ_DIR)/shaders/ShaderProgram.o
+  $(OBJ_DIR)/shaders/ShaderProgram.o \
+  $(OBJ_DIR)/texture/Texture.o
 #
 CXX_FLAGS := -std=c++17 -g
 CXX_FLAGS += $(addprefix -I, $(INCLUDE))
@@ -51,7 +52,8 @@ $(OBJ_DIR)/main.o: $(SRC_DIR)/main.cpp \
   $(HEADERS)/primitives/Vertex.h \
   $(HEADERS)/primitives/TexCoords.h \
   $(HEADERS)/shaders/Shader.h \
-  $(HEADERS)/shaders/ShaderProgram.h
+  $(HEADERS)/shaders/ShaderProgram.h \
+  $(HEADERS)/texture/Texture.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
 #
 $(OBJ_DIR)/primitives/Vertex.o: $(SRC_DIR)/primitives/Vertex.cpp \
@@ -75,4 +77,8 @@ $(OBJ_DIR)/geometry/BufferGeometry.o: $(SRC_DIR)/geometry/BufferGeometry.cpp \
 #
 $(OBJ_DIR)/math/Vector.o: $(SRC_DIR)/math/Vector.cpp \
   $(HEADERS)/math/Vector.h
+	$(CXX) $(CXX_FLAGS) -c $< -o $@
+#
+$(OBJ_DIR)/texture/Texture.o: $(SRC_DIR)/texture/Texture.cpp \
+  $(HEADERS)/texture/Texture.h
 	$(CXX) $(CXX_FLAGS) -c $< -o $@
