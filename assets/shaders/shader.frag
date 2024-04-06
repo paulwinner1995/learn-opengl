@@ -9,5 +9,5 @@ uniform sampler2D smile;
 
 void main() {
   // fragmentColor = vec4(1.0, 0.5, 0.2, 1.0);
-  fragmentColor = mix(texture(woodBox, texCoord), texture(smile, texCoord), 0.2);
+  fragmentColor = mix(texture(woodBox, texCoord), texture(smile, vec2(-texCoord.x, texCoord.y)), 0.2);
 }
