@@ -26,10 +26,10 @@ void Texture::init() {
   glBindTexture(GL_TEXTURE_2D, mID);
   // Устанавливаем параметры наложения и фильтрации текстур (для текущего
   // связанного объекта текстуры)
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, convert(mSAxisWrapping));
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, convert(mTAxisWrapping));
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, convert(mMinFilter));
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert(mMagFilter));
 
   glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, mWidth, mHeight, 0,
                mAlphaChanel ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, data);
@@ -42,4 +42,69 @@ void Texture::init() {
 void Texture::apply() {
   glActiveTexture(GL_TEXTURE0 + mUnit);
   glBindTexture(GL_TEXTURE_2D, mID);
+}
+
+void Texture::setSAxisWrapping(const Wrapping &wrapping) {
+  mSAxisWrapping = wrapping;
+  glBindTexture(GL_TEXTURE_2D, mID);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, convert(mSAxisWrapping));
+  glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+void Texture::setTAxisWrapping(const Wrapping &wrapping) {
+  mTAxisWrapping = wrapping;
+  glBindTexture(GL_TEXTURE_2D, mID);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, convert(mTAxisWrapping));
+  glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+void Texture::setMinFilter(const Filter &filter) {
+  mMinFilter = filter;
+  glBindTexture(GL_TEXTURE_2D, mID);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, convert(filter));
+  glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+void Texture::setMagFilter(const Filter &filter) {
+  assert((Filter::NEAREST == filter || Filter::LINEAR == filter) && "Does not use mipmap textures.");
+  mMagFilter = filter;
+  glBindTexture(GL_TEXTURE_2D, mID);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert(filter));
+  glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+int Texture::convert(const Wrapping &wrapping) const {
+  switch (wrapping) {
+    case Wrapping::REPEAT:
+      return GL_REPEAT;
+    case Wrapping::MIRRORED_REPEAT:
+      return GL_MIRRORED_REPEAT;
+    case Wrapping::CLAMP_TO_EDGE:
+      return GL_CLAMP_TO_EDGE;
+    case Wrapping::CLAMP_TO_BORDER:
+      return GL_CLAMP_TO_BORDER;
+    default:
+      // Should be never reached
+      return -1;
+  }
+}
+
+int Texture::convert(const Filter &filter) const {
+  switch (filter) {
+    case Filter::NEAREST:
+      return GL_NEAREST;
+    case Filter::LINEAR:
+      return GL_LINEAR;
+    case Filter::NEAREST_MIPMAP_NEAREST:
+      return GL_NEAREST_MIPMAP_NEAREST;
+    case Filter::LINEAR_MIPMAP_NEAREST:
+      return GL_LINEAR_MIPMAP_NEAREST;
+    case Filter::NEAREST_MIPMAP_LINEAR:
+      return GL_NEAREST_MIPMAP_LINEAR;
+    case Filter::LINEAR_MIPMAP_LINEAR:
+      return GL_LINEAR_MIPMAP_LINEAR;
+    default:
+      // Should be never reached
+      return -1;
+  }
 }
