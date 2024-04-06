@@ -8,9 +8,9 @@
 
 class BufferGeometry {
 private:
-  static const unsigned int POS_LENGHT = 3; // Vertex possition block length
+  static const unsigned int POS_LENGTH = 3; // Vertex position block length
   static const unsigned int TEX_LENGTH = 2; // Texture coordinates block length
-  static const unsigned int ATTRIBUTES_LENGTH = POS_LENGHT + TEX_LENGTH;
+  static const unsigned int ATTRIBUTES_LENGTH = POS_LENGTH + TEX_LENGTH;
 
   const unsigned int mNumOfVertices;
   const unsigned int mBufLength;

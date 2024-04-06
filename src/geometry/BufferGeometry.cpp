@@ -13,7 +13,7 @@ BufferGeometry::BufferGeometry(
     : BufferGeometry(vertices.size(), indices.size()) {
   // Populate buffer with vertex attributes
   const unsigned int step      = ATTRIBUTES_LENGTH;
-  const unsigned int texOffset = POS_LENGHT;
+  const unsigned int texOffset = POS_LENGTH;
 
   unsigned int x = 0, y = x + 1, z = y + 1;
   unsigned int s = texOffset, t = s + 1;
@@ -67,11 +67,11 @@ void BufferGeometry::init() {
                GL_STATIC_DRAW);
   const auto step = ATTRIBUTES_LENGTH * sizeof(float);
   // Configure vertex position pointer
-  glVertexAttribPointer(0, POS_LENGHT, GL_FLOAT, GL_FALSE, step, (void *)0);
+  glVertexAttribPointer(0, POS_LENGTH, GL_FLOAT, GL_FALSE, step, (void *)0);
   glEnableVertexAttribArray(0);
   // Configure texture coordinates pointer
   glVertexAttribPointer(1, TEX_LENGTH, GL_FLOAT, GL_FALSE, step,
-                        (void *)(POS_LENGHT * sizeof(float)));
+                        (void *)(POS_LENGTH * sizeof(float)));
   glEnableVertexAttribArray(1);
   // Unbind vertex buffer object
   glBindBuffer(GL_ARRAY_BUFFER, 0);

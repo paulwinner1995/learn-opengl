@@ -16,7 +16,7 @@
 #include <sstream>
 #include <string>
 
-void framebufferSizeCallback(GLFWwindow *window, int width, int height);
+void frameBufferSizeCallback(GLFWwindow *window, int width, int height);
 void processInput(GLFWwindow *window);
 
 void loadSourceCode(const char *filePath, std::string &sourceCode);
@@ -46,7 +46,7 @@ int main() {
     return -1;
   }
   glfwMakeContextCurrent(window);
-  glfwSetFramebufferSizeCallback(window, framebufferSizeCallback);
+  glfwSetFramebufferSizeCallback(window, frameBufferSizeCallback);
 
   // glad: загрузка всех указателей на OpenGL-функции
   if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
@@ -112,7 +112,7 @@ void processInput(GLFWwindow *window) {
 
 // glfw: всякий раз, когда изменяются размеры окна (пользователем или
 // операционной системой), вызывается данная callback-функция
-void framebufferSizeCallback(GLFWwindow *window, int width, int height) {
+void frameBufferSizeCallback(GLFWwindow *window, int width, int height) {
   // Убеждаемся, что окно просмотра соответствует новым размерам окна.
   // Обратите внимание, высота окна на Retina-дисплеях будет значительно больше,
   // чем указано в программе
@@ -136,6 +136,6 @@ void loadSourceCode(const char *filePath, std::string &sourceCode) {
     // Конвертируем данные из потока в строковые переменные
     sourceCode = strStream.str();
   } catch (std::ifstream::failure e) {
-    std::cout << "ERROR::FILE_NOT_SUCCESFULLY_READ:" << e.code() << std::endl;
+    std::cout << "ERROR::FILE_NOT_SUCCESSFULLY_READ:" << e.code() << std::endl;
   }
 }
