@@ -68,25 +68,28 @@ int main() {
   //                          Vertex(Vector(0.5f, -0.5f), TexCoords(1.0f))},
   //                         {0, 1, 2});
   // triangle.init();
-  BufferGeometry rectangle({Vertex(Vector(-0.5f, 0.5f), TexCoords(0.0f, 2.0f)),
-                            Vertex(Vector(0.5f, 0.5f), TexCoords(2.0f, 2.0f)),
-                            Vertex(Vector(0.5f, -0.5f), TexCoords(2.0f)),
-                            Vertex(Vector(-0.5f, -0.5f))},
-                           {0, 1, 2, 0, 3, 2});
+  BufferGeometry rectangle(
+      {Vertex(Vector(-0.5f, 0.5f), TexCoords(0.4f, 0.6f)),
+       Vertex(Vector(0.5f, 0.5f), TexCoords(0.6f, 0.6f)),
+       Vertex(Vector(0.5f, -0.5f), TexCoords(0.6f, 0.4f)),
+       Vertex(Vector(-0.5f, -0.5f), TexCoords(0.4f, 0.4f))},
+      {0, 1, 2, 0, 3, 2});
   rectangle.init();
 
   Texture woodBox("assets/textures/woodBox.jpg");
   woodBox.init();
-  woodBox.setSAxisWrapping(Texture::Wrapping::CLAMP_TO_EDGE);
-  woodBox.setTAxisWrapping(Texture::Wrapping::CLAMP_TO_EDGE);
+  woodBox.setMinFilter(Texture::Filter::NEAREST);
+  woodBox.setMagFilter(Texture::Filter::NEAREST);
 
   Texture smile("assets/textures/smile.png", true, 1);
   smile.init();
+  smile.setMinFilter(Texture::Filter::NEAREST);
+  smile.setMagFilter(Texture::Filter::NEAREST);
 
   program.apply();
   program.setUniformVariable("woodBox", woodBox.getUnit());
   program.setUniformVariable("smile", smile.getUnit());
-  
+
   // Раскомментируйте следующую строку для отрисовки полигонов в режиме каркаса
   // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
