@@ -1,5 +1,6 @@
 #include "shaders/ShaderProgram.h"
 
+#include <cassert>
 #include <glad/glad.h>
 #include <iostream>
 
@@ -31,10 +32,17 @@ void ShaderProgram::apply() { glUseProgram(mID); }
 void ShaderProgram::setUniformVariable(const char *name, float value) {
   int uniformLocation = glGetUniformLocation(mID, name);
 
-  if (uniformLocation != -1) {
-    glUniform1f(uniformLocation, value);
-  } else {
-    std::cout << "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND"
-              << std::endl;
-  }
+  assert((uniformLocation != -1) &&
+         "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND");
+
+  glUniform1f(uniformLocation, value);
+}
+
+void ShaderProgram::setUniformVariable(const char *name, int value) {
+  int uniformLocation = glGetUniformLocation(mID, name);
+
+  assert((uniformLocation != -1) &&
+         "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND");
+
+  glUniform1i(uniformLocation, value);
 }

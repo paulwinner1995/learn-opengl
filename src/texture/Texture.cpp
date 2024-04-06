@@ -1,14 +1,19 @@
 #include "texture/Texture.h"
 
 #include "stb/stb_image.h"
+#include <cassert>
 #include <glad/glad.h>
 #include <iostream>
 
-Texture::Texture(const char *filePath) : mFilePath{filePath} {}
+Texture::Texture(const char *filePath, bool alphaChanel, char unit) :
+    mFilePath{filePath}, mAlphaChanel{alphaChanel}, mUnit{unit} {
+  assert((unit >= 0 && unit < 16) && "Texture unit out of range");
+}
 
 Texture::~Texture() {}
 
 void Texture::init() {
+  stbi_set_flip_vertically_on_load(true);
   unsigned char *data = stbi_load(mFilePath, &mWidth, &mHeight, &mNrChanels, 0);
 
   if (!data) {
@@ -26,12 +31,15 @@ void Texture::init() {
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, mWidth, mHeight, 0, GL_RGB,
-               GL_UNSIGNED_BYTE, data);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, mWidth, mHeight, 0,
+               mAlphaChanel ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, data);
   glGenerateMipmap(GL_TEXTURE_2D);
   glBindTexture(GL_TEXTURE_2D, 0);
 
   stbi_image_free(data);
 }
 
-void Texture::apply() { glBindTexture(GL_TEXTURE_2D, mID); }
+void Texture::apply() {
+  glActiveTexture(GL_TEXTURE0 + mUnit);
+  glBindTexture(GL_TEXTURE_2D, mID);
+}

@@ -13,6 +13,7 @@ public:
 
   void apply();
   void setUniformVariable(const char *name, float value);
+  void setUniformVariable(const char *name, int value);
 };
 
 #endif
