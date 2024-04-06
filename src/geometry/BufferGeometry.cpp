@@ -1,16 +1,16 @@
 #include "geometry/BufferGeometry.h"
 
-BufferGeometry::BufferGeometry(int vertices, int indices)
-    : mNumOfVertices(vertices), mBufLength(vertices * ATTRIBUTES_LENGTH),
-      mIndicesLength(indices) {
+BufferGeometry::BufferGeometry(int vertices, int indices) :
+    mNumOfVertices(vertices), mBufLength(vertices * ATTRIBUTES_LENGTH),
+    mIndicesLength(indices) {
   mBuf     = new float[mBufLength];
   mIndices = new unsigned int[mIndicesLength];
 }
 
 BufferGeometry::BufferGeometry(
     const std::initializer_list<Vertex>       &vertices,
-    const std::initializer_list<unsigned int> &indices)
-    : BufferGeometry(vertices.size(), indices.size()) {
+    const std::initializer_list<unsigned int> &indices) :
+    BufferGeometry(vertices.size(), indices.size()) {
   // Populate buffer with vertex attributes
   const unsigned int step      = ATTRIBUTES_LENGTH;
   const unsigned int texOffset = POS_LENGTH;
@@ -37,8 +37,9 @@ BufferGeometry::BufferGeometry(
   }
   // Populate indexes
   unsigned int i = 0;
-  for (const auto &index : indices)
+  for (const auto &index : indices) {
     mIndices[i++] = index;
+  }
 }
 
 BufferGeometry::~BufferGeometry() {

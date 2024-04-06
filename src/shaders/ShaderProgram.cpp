@@ -34,6 +34,7 @@ void ShaderProgram::setUniformVariable(const char *name, float value) {
   if (uniformLocation != -1) {
     glUniform1f(uniformLocation, value);
   } else {
-    std::cout << "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND" << std::endl;
+    std::cout << "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND"
+              << std::endl;
   }
 }

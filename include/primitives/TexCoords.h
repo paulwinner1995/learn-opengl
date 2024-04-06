@@ -8,7 +8,6 @@ private:
 public:
   TexCoords(float s = 0.0f, float t = 0.0f) : mS{s}, mT{t} {};
   ~TexCoords() {}
-
   float getS() const { return mS; }
   float getT() const { return mT; }
 };

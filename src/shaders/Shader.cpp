@@ -10,15 +10,15 @@ Shader::Shader(const Shader::Type type, const char *sourceCode) : mType{type} {
 
 void Shader::init() {
   switch (mType) {
-  case Type::VERTEX:
-    mID = glCreateShader(GL_VERTEX_SHADER);
-    break;
-  case Type::FRAGMENT:
-    mID = glCreateShader(GL_FRAGMENT_SHADER);
-    break;
-  default:
-    std::cout << "ERROR::SHADED::UNSUPPORTED_SHADED_TYPE" << std::endl;
-    break;
+    case Type::VERTEX:
+      mID = glCreateShader(GL_VERTEX_SHADER);
+      break;
+    case Type::FRAGMENT:
+      mID = glCreateShader(GL_FRAGMENT_SHADER);
+      break;
+    default:
+      std::cout << "ERROR::SHADED::UNSUPPORTED_SHADED_TYPE" << std::endl;
+      break;
   }
 }
 

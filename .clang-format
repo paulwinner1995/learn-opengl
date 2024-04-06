@@ -6,3 +6,9 @@ AlignConsecutiveDeclarations:
   Enabled: true
 BraceWrapping: 
   AfterClass: false
+BreakConstructorInitializers: AfterColon 
+IndentCaseLabels: true
+InsertBraces: true
+SpaceBeforeAssignmentOperators: true
+SpaceBeforeCtorInitializerColon: true
+SpaceBeforeInheritanceColon: true

@@ -106,8 +106,9 @@ int main() {
 // Обработка всех событий ввода: запрос GLFW о нажатии/отпускании клавиш на
 // клавиатуре в данном кадре и соответствующая обработка данных событий
 void processInput(GLFWwindow *window) {
-  if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+  if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
     glfwSetWindowShouldClose(window, true);
+  }
 }
 
 // glfw: всякий раз, когда изменяются размеры окна (пользователем или
