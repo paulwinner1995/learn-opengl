@@ -68,15 +68,17 @@ int main() {
   //                          Vertex(Vector(0.5f, -0.5f), TexCoords(1.0f))},
   //                         {0, 1, 2});
   // triangle.init();
-  BufferGeometry rectangle({Vertex(Vector(-0.5f, 0.5f), TexCoords(0.0f, 1.0f)),
-                            Vertex(Vector(0.5f, 0.5f), TexCoords(1.0f, 1.0f)),
-                            Vertex(Vector(0.5f, -0.5f), TexCoords(1.0f)),
+  BufferGeometry rectangle({Vertex(Vector(-0.5f, 0.5f), TexCoords(0.0f, 2.0f)),
+                            Vertex(Vector(0.5f, 0.5f), TexCoords(2.0f, 2.0f)),
+                            Vertex(Vector(0.5f, -0.5f), TexCoords(2.0f)),
                             Vertex(Vector(-0.5f, -0.5f))},
                            {0, 1, 2, 0, 3, 2});
   rectangle.init();
 
   Texture woodBox("assets/textures/woodBox.jpg");
   woodBox.init();
+  woodBox.setSAxisWrapping(Texture::Wrapping::CLAMP_TO_EDGE);
+  woodBox.setTAxisWrapping(Texture::Wrapping::CLAMP_TO_EDGE);
 
   Texture smile("assets/textures/smile.png", true, 1);
   smile.init();
