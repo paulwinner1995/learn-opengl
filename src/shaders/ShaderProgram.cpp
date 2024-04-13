@@ -20,7 +20,7 @@ ShaderProgram::ShaderProgram(const Shader &vertex, const Shader &fragment) {
     char      errorDetail[bufSize];
 
     glGetProgramInfoLog(mID, bufSize, NULL, errorDetail);
-    std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n"
+    std::cerr << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n"
               << errorDetail << std::endl;
   }
 }

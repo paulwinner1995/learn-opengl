@@ -17,8 +17,8 @@ void Texture::init() {
   unsigned char *data = stbi_load(mFilePath, &mWidth, &mHeight, &mNrChanels, 0);
 
   if (!data) {
+    std::cerr << "ERROR::TEXTURE::FAILED_TO_IMAGE: " << mFilePath << std::endl;
     // TODO: Throw an error
-    std::cout << "ERROR::TEXTURE::FAILED_TO_IMAGE: " << mFilePath << std::endl;
     return;
   }
 

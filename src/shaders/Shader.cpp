@@ -17,14 +17,13 @@ void Shader::init() {
       mID = glCreateShader(GL_FRAGMENT_SHADER);
       break;
     default:
-      std::cout << "ERROR::SHADED::UNSUPPORTED_SHADED_TYPE" << std::endl;
+      std::cerr << "ERROR::SHADED::UNSUPPORTED_SHADED_TYPE" << std::endl;
       break;
   }
 }
 
 Shader::~Shader() {
   glDeleteShader(mID);
-  std::cout << "Shader released: " << mID << std::endl;
 }
 
 void Shader::compile(const char *sourceCode) {
@@ -42,7 +41,7 @@ void Shader::compile(const char *sourceCode) {
 
     glGetShaderInfoLog(mID, bufSize, NULL, errorDetail);
 
-    std::cout << "ERROR::SHADER::" << mID << "::COMPILATION_FAILED\n"
+    std::cerr << "ERROR::SHADER::" << mID << "::COMPILATION_FAILED\n"
               << errorDetail << std::endl;
     // TODO: Throw an error
   }
