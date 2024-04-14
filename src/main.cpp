@@ -3,9 +3,9 @@
 #include "math/Vector.h"
 #include "primitives/TexCoords.h"
 #include "primitives/Vertex.h"
+#include "render/Renderer.h"
 #include "render/Shader.h"
 #include "texture/Texture.h"
-#include "render/Renderer.h"
 
 int main() {
   Application app("Learn OpenGL", 800, 600);
