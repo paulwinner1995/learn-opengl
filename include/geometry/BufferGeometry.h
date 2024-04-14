@@ -11,15 +11,15 @@ private:
   static const unsigned int TEX_LENGTH = 2; // Texture coordinates block length
   static const unsigned int ATTRIBUTES_LENGTH = POS_LENGTH + TEX_LENGTH;
 
-  const unsigned int mNumOfVertices;
-  const unsigned int mBufLength;
-  const unsigned int mIndicesLength;
-  float             *mBuf;
-  unsigned int      *mIndices;
-  unsigned int       mVAO; // Vertex array object
-  unsigned int       mVBO; // Vertex buffer object
-  unsigned int       mEBO; // Element buffer object
-  bool               mInitialized = false;
+  const unsigned int numOfVert;
+  const unsigned int bufLength;
+  const unsigned int idxLength;
+  float             *buf;
+  unsigned int      *idx;
+  unsigned int       vertArrObj; // Vertex array object
+  unsigned int       vertBufObj; // Vertex buffer object
+  unsigned int       elemBufObj; // Element buffer object
+  bool               initialized = false;
 
 private:
   BufferGeometry(int vertices, int indices);

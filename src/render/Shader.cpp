@@ -5,19 +5,19 @@
 #include <iostream>
 
 Shader::Shader(const Shader::Type type, const std::string &sourcePath) :
-    mType{type} {
+    type{type} {
   init();
   load(sourcePath);
   compile();
 }
 
 void Shader::init() {
-  switch (mType) {
+  switch (type) {
     case Type::VERT:
-      mID = glCreateShader(GL_VERTEX_SHADER);
+      id = glCreateShader(GL_VERTEX_SHADER);
       break;
     case Type::FRAG:
-      mID = glCreateShader(GL_FRAGMENT_SHADER);
+      id = glCreateShader(GL_FRAGMENT_SHADER);
       break;
     default:
       std::cerr << "ERROR::SHADER::UNSUPPORTED_SHADER_TYPE" << std::endl;
@@ -25,30 +25,30 @@ void Shader::init() {
   }
 }
 
-Shader::~Shader() { glDeleteShader(mID); }
+Shader::~Shader() { glDeleteShader(id); }
 
 void Shader::load(const std::string &sourcePath) {
-  mSourceCode = loadText(sourcePath);
+  sourceCode = loadText(sourcePath);
 }
 
 void Shader::compile() {
-  const char *sourceCode = mSourceCode.c_str();
+  const char *sc = sourceCode.c_str();
 
-  glShaderSource(mID, 1, &sourceCode, NULL);
-  glCompileShader(mID);
+  glShaderSource(id, 1, &sc, NULL);
+  glCompileShader(id);
 
   // Если есть ошибки компиляции, то выводим информацию о них
   int success;
 
-  glGetShaderiv(mID, GL_COMPILE_STATUS, &success);
+  glGetShaderiv(id, GL_COMPILE_STATUS, &success);
 
   if (!success) {
     const int bufSize = 512;
     char      errorDetail[bufSize];
 
-    glGetShaderInfoLog(mID, bufSize, NULL, errorDetail);
+    glGetShaderInfoLog(id, bufSize, NULL, errorDetail);
 
-    std::cerr << "ERROR::SHADER::" << mID << "::COMPILATION_FAILED\n"
+    std::cerr << "ERROR::SHADER::" << id << "::COMPILATION_FAILED\n"
               << errorDetail << std::endl;
     // TODO: Throw an error
   }

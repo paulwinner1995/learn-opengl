@@ -2,12 +2,12 @@
 #include <cassert>
 
 BufferGeometry::BufferGeometry(int vertices, int indices) :
-    mNumOfVertices(vertices), mBufLength(vertices * ATTRIBUTES_LENGTH),
-    mIndicesLength(indices) {
+    numOfVert(vertices), bufLength(vertices * ATTRIBUTES_LENGTH),
+    idxLength(indices) {
   std::cout << "BufferGeometry::constructor::default" << std::endl;
 
-  mBuf     = new float[mBufLength];
-  mIndices = new unsigned int[mIndicesLength];
+  buf = new float[bufLength];
+  idx = new unsigned int[idxLength];
 }
 
 BufferGeometry::BufferGeometry(
@@ -21,90 +21,91 @@ BufferGeometry::BufferGeometry(
   unsigned int x = 0, y = x + 1, z = y + 1;
   unsigned int s = texOffset, t = s + 1;
 
-  for (const auto &vertex : vertices) {
+  for (const auto &vert : vertices) {
     // Populate vertex position data
-    const auto &position = vertex.getPosition();
+    const auto &pos = vert.getPosition();
 
-    mBuf[x] = position.getX();
-    mBuf[y] = position.getY();
-    mBuf[z] = position.getZ();
+    buf[x] = pos.getX();
+    buf[y] = pos.getY();
+    buf[z] = pos.getZ();
 
     x += step, y += step, z += step;
     // Populate texture coordinates data
-    const auto &texCoords = vertex.getTexCoords();
+    const auto &tex = vert.getTexCoords();
 
-    mBuf[s] = texCoords.getS();
-    mBuf[t] = texCoords.getT();
+    buf[s] = tex.getS();
+    buf[t] = tex.getT();
 
     s += step, t += step;
   }
   // Populate indexes
   unsigned int i = 0;
   for (const auto &index : indices) {
-    mIndices[i++] = index;
+    idx[i++] = index;
   }
 }
 
 BufferGeometry::BufferGeometry(const BufferGeometry &src) :
-    mNumOfVertices{src.mNumOfVertices}, mBufLength{src.mBufLength},
-    mIndicesLength{src.mIndicesLength} {
+    numOfVert{src.numOfVert}, bufLength{src.bufLength},
+    idxLength{src.idxLength} {
   std::cout << "BufferGeometry::constructor::copy" << std::endl;
 
-  mBuf = new float[mBufLength];
+  buf = new float[bufLength];
 
-  for (int i = 0; i < mBufLength; i++) {
-    mBuf[i] = src.mBuf[i];
+  for (int i = 0; i < bufLength; i++) {
+    buf[i] = src.buf[i];
   }
 
-  mIndices = new unsigned int[mIndicesLength];
+  idx = new unsigned int[idxLength];
 
-  for (int i = 0; i < mIndicesLength; i++) {
-    mIndices[i] = src.mIndices[i];
+  for (int i = 0; i < idxLength; i++) {
+    idx[i] = src.idx[i];
   }
 }
 
 BufferGeometry::BufferGeometry(BufferGeometry &&src) noexcept :
-    mNumOfVertices{src.mNumOfVertices}, mBufLength{src.mBufLength},
-    mIndicesLength{src.mIndicesLength} {
+    numOfVert{src.numOfVert}, bufLength{src.bufLength},
+    idxLength{src.idxLength} {
   std::cout << "BufferGeometry::constructor::move" << std::endl;
 
-  mBuf     = src.mBuf;
-  mIndices = src.mIndices;
+  buf = src.buf;
+  idx = src.idx;
 
-  src.mBuf     = nullptr;
-  src.mIndices = nullptr;
+  src.buf = nullptr;
+  src.idx = nullptr;
 }
 
 BufferGeometry::~BufferGeometry() {
   std::cout << "BufferGeometry::release" << std::endl;
+  
   // Release resources
-  if (mInitialized) {
-    glDeleteVertexArrays(1, &mVAO);
-    glDeleteBuffers(1, &mVBO);
-    glDeleteBuffers(1, &mEBO);
+  if (initialized) {
+    glDeleteVertexArrays(1, &vertArrObj);
+    glDeleteBuffers(1, &vertBufObj);
+    glDeleteBuffers(1, &elemBufObj);
   }
 
-  delete[] mBuf;
-  delete[] mIndices;
+  delete[] buf;
+  delete[] idx;
+
   std::cout << "BufferGeometry::released" << std::endl;
 }
 
 void BufferGeometry::init() {
-  assert(!mInitialized && "BufferGeometry already initialized!");
+  assert(!initialized && "BufferGeometry already initialized!");
 
   // Generate gl objects
-  glGenBuffers(1, &mVBO);
-  glGenBuffers(1, &mEBO);
-  glGenVertexArrays(1, &mVAO);
+  glGenBuffers(1, &vertBufObj);
+  glGenBuffers(1, &elemBufObj);
+  glGenVertexArrays(1, &vertArrObj);
   // Bind vertex array object
-  glBindVertexArray(mVAO);
+  glBindVertexArray(vertArrObj);
   // Bind vertex buffer and fill it with vertex data
-  glBindBuffer(GL_ARRAY_BUFFER, mVBO);
-  glBufferData(GL_ARRAY_BUFFER, mBufLength * sizeof(float), mBuf,
-               GL_STATIC_DRAW);
+  glBindBuffer(GL_ARRAY_BUFFER, vertBufObj);
+  glBufferData(GL_ARRAY_BUFFER, bufLength * sizeof(float), buf, GL_STATIC_DRAW);
   // Bind element buffer object
-  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mEBO);
-  glBufferData(GL_ELEMENT_ARRAY_BUFFER, mIndicesLength * sizeof(int), mIndices,
+  glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, elemBufObj);
+  glBufferData(GL_ELEMENT_ARRAY_BUFFER, idxLength * sizeof(int), idx,
                GL_STATIC_DRAW);
   const auto step = ATTRIBUTES_LENGTH * sizeof(float);
   // Configure vertex position pointer
@@ -120,14 +121,14 @@ void BufferGeometry::init() {
   glBindVertexArray(0);
   // Unbind element buffer object
   glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-  mInitialized = true;
+  initialized = true;
 }
 
 void BufferGeometry::draw() {
-  assert(mInitialized && "BufferGeometry not initialized yet!");
+  assert(initialized && "BufferGeometry not initialized yet!");
 
-  glBindVertexArray(mVAO);
-  glDrawElements(GL_TRIANGLES, mIndicesLength, GL_UNSIGNED_INT, 0);
+  glBindVertexArray(vertArrObj);
+  glDrawElements(GL_TRIANGLES, idxLength, GL_UNSIGNED_INT, 0);
   glBindVertexArray(0);
 }
 
@@ -135,8 +136,8 @@ void BufferGeometry::printVertices() {
   const unsigned int step = ATTRIBUTES_LENGTH;
   unsigned int       x = 0, y = 1, z = 2;
 
-  for (int i = 0; i < mNumOfVertices; i++) {
-    std::cout << "(" << mBuf[x] << ";" << mBuf[y] << ";" << mBuf[z] << ")"
+  for (int i = 0; i < numOfVert; i++) {
+    std::cout << "(" << buf[x] << ";" << buf[y] << ";" << buf[z] << ")"
               << std::endl;
 
     x += step, y += step, z += step;

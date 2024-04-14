@@ -10,10 +10,9 @@ class Texture;
 
 class Renderer {
 private:
-  ShaderProgram *mpProgram;
-
-  std::vector<Texture>        mTextures;
-  std::vector<BufferGeometry> mGeometries;
+  ShaderProgram              *program;
+  std::vector<Texture>        textures;
+  std::vector<BufferGeometry> geometries;
 
 public:
   Renderer(const std::initializer_list<Shader>         &shaders,

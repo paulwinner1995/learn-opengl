@@ -4,7 +4,7 @@
 #include <GLFW/glfw3.h>
 
 Button::Button(GLFWwindow *window, unsigned int keyCode, ICommand *command) :
-    mpWindow{window}, mKeyCode{keyCode}, mpCommand{command} {
+    window{window}, keyCode{keyCode}, command{command} {
   // TODO: Add assert here
 }
 
@@ -12,7 +12,7 @@ Button::~Button() {}
 
 bool Button::pressed() const {
   // TODO: Add correct typecast here
-  return glfwGetKey(mpWindow, mKeyCode) == GLFW_PRESS;
+  return glfwGetKey(window, keyCode) == GLFW_PRESS;
 }
 
-void Button::execute() { mpCommand->execute(); }
+void Button::execute() { command->execute(); }

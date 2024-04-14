@@ -6,7 +6,7 @@ class GLFWwindow;
 
 class CloseWindow final : public ICommand {
 private:
-  GLFWwindow *mpWindow;
+  GLFWwindow *window;
 
 public:
   CloseWindow(GLFWwindow *window);

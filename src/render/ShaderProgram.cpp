@@ -6,22 +6,22 @@
 #include <iostream>
 
 ShaderProgram::ShaderProgram(const std::initializer_list<Shader> &shaders) {
-  mID = glCreateProgram();
+  id = glCreateProgram();
 
   for (const auto &shader : shaders) {
-    glAttachShader(mID, shader.get());
+    glAttachShader(id, shader.get());
   }
 
-  glLinkProgram(mID);
+  glLinkProgram(id);
   // Проверка на наличие ошибок связывания шейдеров
   int success;
 
-  glGetProgramiv(mID, GL_LINK_STATUS, &success);
+  glGetProgramiv(id, GL_LINK_STATUS, &success);
   if (!success) {
     const int bufSize = 512;
     char      errorDetail[bufSize];
 
-    glGetProgramInfoLog(mID, bufSize, NULL, errorDetail);
+    glGetProgramInfoLog(id, bufSize, NULL, errorDetail);
     std::cerr << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n"
               << errorDetail << std::endl;
   }
@@ -29,10 +29,10 @@ ShaderProgram::ShaderProgram(const std::initializer_list<Shader> &shaders) {
 
 ShaderProgram::~ShaderProgram() {}
 
-void ShaderProgram::apply() { glUseProgram(mID); }
+void ShaderProgram::apply() { glUseProgram(id); }
 
 void ShaderProgram::setUniformVariable(const char *name, float value) {
-  int uniformLocation = glGetUniformLocation(mID, name);
+  int uniformLocation = glGetUniformLocation(id, name);
 
   assert((uniformLocation != -1) &&
          "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND");
@@ -41,7 +41,7 @@ void ShaderProgram::setUniformVariable(const char *name, float value) {
 }
 
 void ShaderProgram::setUniformVariable(const char *name, int value) {
-  int uniformLocation = glGetUniformLocation(mID, name);
+  int uniformLocation = glGetUniformLocation(id, name);
 
   assert((uniformLocation != -1) &&
          "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND");

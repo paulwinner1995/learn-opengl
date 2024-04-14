@@ -6,7 +6,7 @@
 #include <iostream>
 
 Texture::Texture(const std::string &imagePath, bool alphaChanel) :
-    mAlphaChanel{alphaChanel} {
+    alphaChanel{alphaChanel} {
   std::cout << "Texture::constructor::default" << std::endl;
 
   load(imagePath);
@@ -14,45 +14,45 @@ Texture::Texture(const std::string &imagePath, bool alphaChanel) :
 }
 
 Texture::Texture(const Texture &src) :
-    mID{src.mID}, mAlphaChanel{src.mAlphaChanel}, mWidth{src.mWidth},
-    mHeight{src.mHeight}, mNrChanels{src.mNrChanels} {
+    id{src.id}, alphaChanel{src.alphaChanel}, width{src.width},
+    height{src.height}, nrChanels{src.nrChanels} {
   // TODO: Figure out what wrong here and implement it correctly
-  mImageData  = new unsigned char;
-  *mImageData = *src.mImageData;
+  imageData  = new unsigned char;
+  *imageData = *src.imageData;
 
-  std::cout << "Texture::constructor::copy" << &src.mImageData << "->"
-            << &mImageData << std::endl;
+  std::cout << "Texture::constructor::copy" << &src.imageData << "->"
+            << &imageData << std::endl;
 }
 
 Texture::Texture(Texture &&src) noexcept :
-    mID{src.mID}, mAlphaChanel{src.mAlphaChanel}, mWidth{src.mWidth},
-    mHeight{src.mHeight}, mNrChanels{src.mNrChanels} {
-  std::cout << "Texture::constructor::move->" << &src.mImageData << std::endl;
+    id{src.id}, alphaChanel{src.alphaChanel}, width{src.width},
+    height{src.height}, nrChanels{src.nrChanels} {
+  std::cout << "Texture::constructor::move->" << &src.imageData << std::endl;
 
-  mImageData     = src.mImageData;
-  src.mImageData = nullptr;
+  imageData     = src.imageData;
+  src.imageData = nullptr;
 }
 
 Texture::~Texture() {
-  std::cout << "Texture::release->" << &mImageData << std::endl;
+  std::cout << "Texture::release->" << &imageData << std::endl;
 
-  stbi_image_free(mImageData);
+  stbi_image_free(imageData);
 
   std::cout << "Texture::released" << std::endl;
 }
 
 void Texture::init() {
-  glGenTextures(1, &mID);
-  glBindTexture(GL_TEXTURE_2D, mID);
+  glGenTextures(1, &id);
+  glBindTexture(GL_TEXTURE_2D, id);
   // Устанавливаем параметры наложения и фильтрации текстур (для текущего
   // связанного объекта текстуры)
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, convert(mSAxisWrapping));
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, convert(mTAxisWrapping));
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, convert(mMinFilter));
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert(mMagFilter));
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, convert(sAxisWrapping));
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, convert(tAxisWrapping));
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, convert(minFilter));
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert(magFilter));
 
-  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, mWidth, mHeight, 0,
-               mAlphaChanel ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, mImageData);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0,
+               alphaChanel ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, imageData);
   glGenerateMipmap(GL_TEXTURE_2D);
   glBindTexture(GL_TEXTURE_2D, 0);
 }
@@ -61,26 +61,26 @@ void Texture::apply(unsigned int unit) {
   assert((unit >= 0 && unit < 16) && "Texture unit out of range");
 
   glActiveTexture(GL_TEXTURE0 + unit);
-  glBindTexture(GL_TEXTURE_2D, mID);
+  glBindTexture(GL_TEXTURE_2D, id);
 }
 
 void Texture::setSAxisWrapping(const Wrapping &wrapping) {
-  mSAxisWrapping = wrapping;
-  glBindTexture(GL_TEXTURE_2D, mID);
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, convert(mSAxisWrapping));
+  sAxisWrapping = wrapping;
+  glBindTexture(GL_TEXTURE_2D, id);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, convert(sAxisWrapping));
   glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 void Texture::setTAxisWrapping(const Wrapping &wrapping) {
-  mTAxisWrapping = wrapping;
-  glBindTexture(GL_TEXTURE_2D, mID);
-  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, convert(mTAxisWrapping));
+  tAxisWrapping = wrapping;
+  glBindTexture(GL_TEXTURE_2D, id);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, convert(tAxisWrapping));
   glBindTexture(GL_TEXTURE_2D, 0);
 }
 
 void Texture::setMinFilter(const Filter &filter) {
-  mMinFilter = filter;
-  glBindTexture(GL_TEXTURE_2D, mID);
+  minFilter = filter;
+  glBindTexture(GL_TEXTURE_2D, id);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, convert(filter));
   glBindTexture(GL_TEXTURE_2D, 0);
 }
@@ -89,8 +89,8 @@ void Texture::setMagFilter(const Filter &filter) {
   assert((Filter::NEAREST == filter || Filter::LINEAR == filter) &&
          "Does not use mipmap textures.");
 
-  mMagFilter = filter;
-  glBindTexture(GL_TEXTURE_2D, mID);
+  magFilter = filter;
+  glBindTexture(GL_TEXTURE_2D, id);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert(filter));
   glBindTexture(GL_TEXTURE_2D, 0);
 }
@@ -98,8 +98,8 @@ void Texture::setMagFilter(const Filter &filter) {
 void Texture::load(const std::string &imagePath) {
   stbi_set_flip_vertically_on_load(true);
 
-  mImageData = stbi_load(imagePath.c_str(), &mWidth, &mHeight, &mNrChanels, 0);
-  if (!mImageData) {
+  imageData = stbi_load(imagePath.c_str(), &width, &height, &nrChanels, 0);
+  if (!imageData) {
     std::cerr << "ERROR::TEXTURE::FAILED_TO_IMAGE: " << imagePath << std::endl;
     // TODO: Throw an error
     return;

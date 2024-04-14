@@ -5,10 +5,10 @@ class ICommand;
 
 class Button {
 private:
-  const unsigned int mKeyCode;
+  const unsigned int keyCode;
 
-  GLFWwindow *mpWindow;
-  ICommand   *mpCommand;
+  GLFWwindow *window;
+  ICommand   *command;
 
 public:
   Button(GLFWwindow *window, unsigned int keyCode, ICommand *command);

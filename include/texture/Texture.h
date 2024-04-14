@@ -34,19 +34,19 @@ public:
   };
 
 private:
-  unsigned int   mID;
-  unsigned char *mImageData;
-  const bool     mAlphaChanel;
+  unsigned int   id;
+  unsigned char *imageData;
+  const bool     alphaChanel;
 
-  Wrapping mSAxisWrapping = Wrapping::REPEAT;
-  Wrapping mTAxisWrapping = Wrapping::REPEAT;
+  Wrapping sAxisWrapping = Wrapping::REPEAT;
+  Wrapping tAxisWrapping = Wrapping::REPEAT;
 
-  Filter mMinFilter = Filter::LINEAR;
-  Filter mMagFilter = Filter::LINEAR;
+  Filter minFilter = Filter::LINEAR;
+  Filter magFilter = Filter::LINEAR;
 
-  int mWidth;
-  int mHeight;
-  int mNrChanels;
+  int width;
+  int height;
+  int nrChanels;
 
 public:
   Texture(const std::string &imagePath, bool alphaChanel = false);

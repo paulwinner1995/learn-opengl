@@ -5,13 +5,13 @@
 
 class Vertex {
 private:
-  const Vector    mPosition;
-  const TexCoords mTexCoords;
+  const Vector    position;
+  const TexCoords texCoords;
 
 public:
   Vertex(const Vector    &position  = Vector(),
          const TexCoords &texCoords = TexCoords());
   ~Vertex();
-  const Vector    &getPosition() const { return mPosition; }
-  const TexCoords &getTexCoords() const { return mTexCoords; }
+  const Vector    &getPosition() const { return position; }
+  const TexCoords &getTexCoords() const { return texCoords; }
 };

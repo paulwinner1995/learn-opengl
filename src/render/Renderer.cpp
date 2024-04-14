@@ -9,40 +9,40 @@
 Renderer::Renderer(const std::initializer_list<Shader>         &shaders,
                    const std::initializer_list<Texture>        &textures,
                    const std::initializer_list<BufferGeometry> &geometries) {
-  mpProgram = new ShaderProgram(shaders);
+  program = new ShaderProgram(shaders);
 
   for (const auto &texture : textures) {
-    mTextures.push_back(texture);
+    this->textures.push_back(texture);
   }
 
   for (const auto &geometry : geometries) {
-    mGeometries.push_back(geometry);
+    this->geometries.push_back(geometry);
   }
 }
 
-Renderer::~Renderer() { delete mpProgram; }
+Renderer::~Renderer() { delete program; }
 
 void Renderer::init() {
-  mpProgram->apply();
+  program->apply();
   /* TODO: Move it to texture assignment loop and construct variable name
    * dynamically */
-  mpProgram->setUniformVariable("tex0", 0);
-  mpProgram->setUniformVariable("tex1", 1);
+  program->setUniformVariable("tex0", 0);
+  program->setUniformVariable("tex1", 1);
 
-  for (auto &geometry : mGeometries) {
+  for (auto &geometry : geometries) {
     geometry.init();
   }
 }
 
 void Renderer::render() {
-  mpProgram->apply();
+  program->apply();
 
   unsigned int textureUnit = 0;
-  for (auto &texture : mTextures) {
+  for (auto &texture : textures) {
     texture.apply(textureUnit++);
   }
 
-  for (auto &geometry : mGeometries) {
+  for (auto &geometry : geometries) {
     geometry.draw();
   }
 }

@@ -2,11 +2,11 @@
 
 class TexCoords {
 private:
-  const float mS; // texture equivalent of Ox axis
-  const float mT; // texture equivalent of Oy axis
+  const float s; // texture equivalent of Ox axis
+  const float t; // texture equivalent of Oy axis
 public:
-  TexCoords(float s = 0.0f, float t = 0.0f) : mS{s}, mT{t} {};
+  TexCoords(float s = 0.0f, float t = 0.0f) : s{s}, t{t} {};
   ~TexCoords() {}
-  float getS() const { return mS; }
-  float getT() const { return mT; }
+  float getS() const { return s; }
+  float getT() const { return t; }
 };

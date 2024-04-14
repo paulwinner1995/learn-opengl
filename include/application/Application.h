@@ -11,17 +11,14 @@ void onWindowResize(GLFWwindow *window, int width, int height);
 
 class Application {
 private:
-  const char  *mTitle;
-  GLFWwindow  *mpWindow;
-  Renderer    *mpRenderer;
-  ICommand    *mpCloseWindow;
-  unsigned int mWindowWidth;
-  unsigned int mWindowHeight;
+  unsigned int windowWidth;
+  unsigned int windowHeight;
 
-  std::vector<Button> mKeyboard;
+  GLFWwindow *window;
+  Renderer   *renderer;
+  ICommand   *closeWindow;
 
-  void processInput();
-  void render();
+  std::vector<Button> buttons;
 
 public:
   Application(const char *title, unsigned int width, unsigned int height);
@@ -31,4 +28,8 @@ public:
 
   void setRenderer(Renderer *render);
   void addKeyCommand(unsigned int keyCode, ICommand *command);
+
+private:
+  void processInput();
+  void render();
 };

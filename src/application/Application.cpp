@@ -11,7 +11,7 @@
 
 Application::Application(const char *title, unsigned int width,
                          unsigned int height) :
-    mTitle{title}, mWindowWidth{width}, mWindowHeight{height} {
+    windowWidth{width}, windowHeight{height} {
   // glfw: инициализация и конфигурирование
   glfwInit();
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -22,16 +22,16 @@ Application::Application(const char *title, unsigned int width,
 #endif
 
   // glfw: создание окна
-  mpWindow = glfwCreateWindow(mWindowWidth, mWindowHeight, mTitle, NULL, NULL);
+  window = glfwCreateWindow(windowWidth, windowHeight, title, NULL, NULL);
 
-  if (mpWindow == NULL) {
+  if (window == NULL) {
     std::cerr << "Failed to create GLFW window" << std::endl;
     glfwTerminate();
     // TODO: Throw and error
   }
 
-  glfwMakeContextCurrent(mpWindow);
-  glfwSetFramebufferSizeCallback(mpWindow, onWindowResize);
+  glfwMakeContextCurrent(window);
+  glfwSetFramebufferSizeCallback(window, onWindowResize);
 
   // glad: загрузка всех указателей на OpenGL-функции
   if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
@@ -39,29 +39,29 @@ Application::Application(const char *title, unsigned int width,
     // TODO: Throw and error
   }
 
-  mpCloseWindow = new CloseWindow(mpWindow);
-  mKeyboard.push_back(Button(mpWindow, GLFW_KEY_ESCAPE, mpCloseWindow));
+  closeWindow = new CloseWindow(window);
+  buttons.push_back(Button(window, GLFW_KEY_ESCAPE, closeWindow));
 }
 
 Application::~Application() {
-  delete mpCloseWindow;
+  delete closeWindow;
   // glfw: завершение, освобождение всех ранее задействованных GLFW-ресурсов
   glfwTerminate();
 }
 
 void Application::run() {
-  mpRenderer->init();
+  renderer->init();
   // Раскомментируйте следующую строку для отрисовки полигонов в режиме каркаса
   // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
   // Цикл рендеринга
-  while (!glfwWindowShouldClose(mpWindow)) {
+  while (!glfwWindowShouldClose(window)) {
     // Обработка ввода
     processInput();
     render();
     // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
     // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
     // т.п.)
-    glfwSwapBuffers(mpWindow);
+    glfwSwapBuffers(window);
     glfwPollEvents();
   }
 }
@@ -69,7 +69,7 @@ void Application::run() {
 // Обработка всех событий ввода: запрос GLFW о нажатии/отпускании клавиш на
 // клавиатуре в данном кадре и соответствующая обработка данных событий
 void Application::processInput() {
-  for (auto &button : mKeyboard) {
+  for (auto &button : buttons) {
     if (button.pressed()) {
       button.execute();
     }
@@ -81,13 +81,13 @@ void Application::render() {
   glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
   glClear(GL_COLOR_BUFFER_BIT);
 
-  mpRenderer->render();
+  renderer->render();
 }
 
-void Application::setRenderer(Renderer *renderer) { mpRenderer = renderer; }
+void Application::setRenderer(Renderer *renderer) { this->renderer = renderer; }
 
 void Application::addKeyCommand(unsigned int keyCode, ICommand *command) {
-  mKeyboard.push_back(Button(mpWindow, keyCode, command));
+  buttons.push_back(Button(window, keyCode, command));
 }
 
 // glfw: всякий раз, когда изменяются размеры окна (пользователем или

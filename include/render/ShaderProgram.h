@@ -6,7 +6,7 @@ class Shader;
 
 class ShaderProgram {
 private:
-  unsigned int mID;
+  unsigned int id;
 
 public:
   ShaderProgram(const std::initializer_list<Shader> &shaders);
