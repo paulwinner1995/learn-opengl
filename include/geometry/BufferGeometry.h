@@ -20,14 +20,18 @@ private:
   unsigned int       mVAO; // Vertex array object
   unsigned int       mVBO; // Vertex buffer object
   unsigned int       mEBO; // Element buffer object
+  bool               mInitialized = false;
 
 private:
   BufferGeometry(int vertices, int indices);
+
   void printVertices();
 
 public:
   BufferGeometry(const std::initializer_list<Vertex>       &vertices,
                  const std::initializer_list<unsigned int> &indices);
+  BufferGeometry(const BufferGeometry &src);
+  BufferGeometry(BufferGeometry &&src) noexcept;
   ~BufferGeometry();
 
   void init();

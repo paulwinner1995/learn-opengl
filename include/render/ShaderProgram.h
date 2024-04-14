@@ -1,14 +1,16 @@
 #ifndef __SHADER_PROGRAM_H__
 #define __SHADER_PROGRAM_H__
 
-#include "shaders/Shader.h"
+#include <initializer_list>
+
+class Shader;
 
 class ShaderProgram {
 private:
   unsigned int mID;
 
 public:
-  ShaderProgram(const Shader &vertex, const Shader &fragment);
+  ShaderProgram(const std::initializer_list<Shader> &shaders);
   ~ShaderProgram();
 
   void apply();

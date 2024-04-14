@@ -5,23 +5,43 @@
 #include <glad/glad.h>
 #include <iostream>
 
-Texture::Texture(const char *filePath, bool alphaChanel, char unit) :
-    mFilePath{filePath}, mAlphaChanel{alphaChanel}, mUnit{unit} {
-  assert((unit >= 0 && unit < 16) && "Texture unit out of range");
+Texture::Texture(const std::string &imagePath, bool alphaChanel) :
+    mAlphaChanel{alphaChanel} {
+  std::cout << "Texture::constructor::default" << std::endl;
+
+  load(imagePath);
+  init();
 }
 
-Texture::~Texture() {}
+Texture::Texture(const Texture &src) :
+    mID{src.mID}, mAlphaChanel{src.mAlphaChanel}, mWidth{src.mWidth},
+    mHeight{src.mHeight}, mNrChanels{src.mNrChanels} {
+  // TODO: Figure out what wrong here and implement it correctly
+  mImageData  = new unsigned char;
+  *mImageData = *src.mImageData;
+
+  std::cout << "Texture::constructor::copy" << &src.mImageData << "->"
+            << &mImageData << std::endl;
+}
+
+Texture::Texture(Texture &&src) noexcept :
+    mID{src.mID}, mAlphaChanel{src.mAlphaChanel}, mWidth{src.mWidth},
+    mHeight{src.mHeight}, mNrChanels{src.mNrChanels} {
+  std::cout << "Texture::constructor::move->" << &src.mImageData << std::endl;
+
+  mImageData     = src.mImageData;
+  src.mImageData = nullptr;
+}
+
+Texture::~Texture() {
+  std::cout << "Texture::release->" << &mImageData << std::endl;
+
+  stbi_image_free(mImageData);
+
+  std::cout << "Texture::released" << std::endl;
+}
 
 void Texture::init() {
-  stbi_set_flip_vertically_on_load(true);
-  unsigned char *data = stbi_load(mFilePath, &mWidth, &mHeight, &mNrChanels, 0);
-
-  if (!data) {
-    std::cerr << "ERROR::TEXTURE::FAILED_TO_IMAGE: " << mFilePath << std::endl;
-    // TODO: Throw an error
-    return;
-  }
-
   glGenTextures(1, &mID);
   glBindTexture(GL_TEXTURE_2D, mID);
   // Устанавливаем параметры наложения и фильтрации текстур (для текущего
@@ -32,15 +52,15 @@ void Texture::init() {
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert(mMagFilter));
 
   glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, mWidth, mHeight, 0,
-               mAlphaChanel ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, data);
+               mAlphaChanel ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, mImageData);
   glGenerateMipmap(GL_TEXTURE_2D);
   glBindTexture(GL_TEXTURE_2D, 0);
-
-  stbi_image_free(data);
 }
 
-void Texture::apply() {
-  glActiveTexture(GL_TEXTURE0 + mUnit);
+void Texture::apply(unsigned int unit) {
+  assert((unit >= 0 && unit < 16) && "Texture unit out of range");
+
+  glActiveTexture(GL_TEXTURE0 + unit);
   glBindTexture(GL_TEXTURE_2D, mID);
 }
 
@@ -66,11 +86,24 @@ void Texture::setMinFilter(const Filter &filter) {
 }
 
 void Texture::setMagFilter(const Filter &filter) {
-  assert((Filter::NEAREST == filter || Filter::LINEAR == filter) && "Does not use mipmap textures.");
+  assert((Filter::NEAREST == filter || Filter::LINEAR == filter) &&
+         "Does not use mipmap textures.");
+
   mMagFilter = filter;
   glBindTexture(GL_TEXTURE_2D, mID);
   glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, convert(filter));
   glBindTexture(GL_TEXTURE_2D, 0);
+}
+
+void Texture::load(const std::string &imagePath) {
+  stbi_set_flip_vertically_on_load(true);
+
+  mImageData = stbi_load(imagePath.c_str(), &mWidth, &mHeight, &mNrChanels, 0);
+  if (!mImageData) {
+    std::cerr << "ERROR::TEXTURE::FAILED_TO_IMAGE: " << imagePath << std::endl;
+    // TODO: Throw an error
+    return;
+  }
 }
 
 int Texture::convert(const Wrapping &wrapping) const {

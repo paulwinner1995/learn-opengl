@@ -1,6 +1,8 @@
 #ifndef __TEXTURE_H__
 #define __TEXTURE_H__
 
+#include <string>
+
 class Texture {
 public:
   enum class Wrapping {
@@ -18,24 +20,24 @@ public:
     LINEAR, // Accepts interpolated value of texture coords of neighbour texels,
             // then approximate color between texels. Nearest texel affects
             // most.
-    NEAREST_MIPMAP_NEAREST, // Accepts nearest mipmap texture corresponded to pixel
-                     // size and uses interpolation by nearest neighbour method
-                     // for texture sampling.
+    NEAREST_MIPMAP_NEAREST, // Accepts nearest mipmap texture corresponded to
+                            // pixel size and uses interpolation by nearest
+                            // neighbour method for texture sampling.
     LINEAR_MIPMAP_NEAREST,  // Uses nearest mipmap-level and sampled with linear
-                     // interpolation method.
-    NEAREST_MIPMAP_LINEAR,  // Linear interpolation between two mipmap textures which
-                     // correspond to pixel size most accurate, then sampling of
-                     // interpolated level by nearest neighbour method.
-    LINEAR_MIPMAP_LINEAR // Linear interpolation between two nearest mipmap textures,
-                  // then sampling of interpolated level by linear interpolation
-                  // method.
+                            // interpolation method.
+    NEAREST_MIPMAP_LINEAR,  // Linear interpolation between two mipmap textures
+                           // which correspond to pixel size most accurate, then
+                           // sampling of interpolated level by nearest
+                           // neighbour method.
+    LINEAR_MIPMAP_LINEAR // Linear interpolation between two nearest mipmap
+                         // textures, then sampling of interpolated level by
+                         // linear interpolation method.
   };
 
 private:
-  unsigned int mID;
-  const char  *mFilePath;
-  const char   mUnit;
-  const bool   mAlphaChanel;
+  unsigned int   mID;
+  unsigned char *mImageData;
+  const bool     mAlphaChanel;
 
   Wrapping mSAxisWrapping = Wrapping::REPEAT;
   Wrapping mTAxisWrapping = Wrapping::REPEAT;
@@ -48,11 +50,12 @@ private:
   int mNrChanels;
 
 public:
-  Texture(const char *filePath, bool alphaChanel = false, char unit = 0);
+  Texture(const std::string &imagePath, bool alphaChanel = false);
+  Texture(const Texture &src);
+  Texture(Texture &&src) noexcept;
   ~Texture();
 
-  void init();
-  void apply();
+  void apply(unsigned int unit = 0);
 
   void setSAxisWrapping(const Wrapping &wrapping);
   void setTAxisWrapping(const Wrapping &wrapping);
@@ -60,11 +63,11 @@ public:
   void setMinFilter(const Filter &filter);
   void setMagFilter(const Filter &filter);
 
-  const char getUnit() const { return mUnit; }
-
 private:
-  int convert(const Wrapping &wrapping) const;
-  int convert(const Filter &filter) const;
+  void init();
+  void load(const std::string &imagePath);
+  int  convert(const Wrapping &wrapping) const;
+  int  convert(const Filter &filter) const;
 };
 
 #endif

@@ -1,14 +1,16 @@
-#include "shaders/ShaderProgram.h"
+#include "render/ShaderProgram.h"
+#include "render/Shader.h"
 
 #include <cassert>
 #include <glad/glad.h>
 #include <iostream>
 
-ShaderProgram::ShaderProgram(const Shader &vertex, const Shader &fragment) {
+ShaderProgram::ShaderProgram(const std::initializer_list<Shader> &shaders) {
   mID = glCreateProgram();
 
-  glAttachShader(mID, vertex.get());
-  glAttachShader(mID, fragment.get());
+  for (const auto &shader : shaders) {
+    glAttachShader(mID, shader.get());
+  }
 
   glLinkProgram(mID);
   // Проверка на наличие ошибок связывания шейдеров

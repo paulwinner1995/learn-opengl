@@ -1,32 +1,39 @@
-#include "shaders/Shader.h"
+#include "render/Shader.h"
+#include "file/loader.h"
 
 #include <glad/glad.h>
 #include <iostream>
 
-Shader::Shader(const Shader::Type type, const char *sourceCode) : mType{type} {
+Shader::Shader(const Shader::Type type, const std::string &sourcePath) :
+    mType{type} {
   init();
-  compile(sourceCode);
+  load(sourcePath);
+  compile();
 }
 
 void Shader::init() {
   switch (mType) {
-    case Type::VERTEX:
+    case Type::VERT:
       mID = glCreateShader(GL_VERTEX_SHADER);
       break;
-    case Type::FRAGMENT:
+    case Type::FRAG:
       mID = glCreateShader(GL_FRAGMENT_SHADER);
       break;
     default:
-      std::cerr << "ERROR::SHADED::UNSUPPORTED_SHADED_TYPE" << std::endl;
+      std::cerr << "ERROR::SHADER::UNSUPPORTED_SHADER_TYPE" << std::endl;
       break;
   }
 }
 
-Shader::~Shader() {
-  glDeleteShader(mID);
+Shader::~Shader() { glDeleteShader(mID); }
+
+void Shader::load(const std::string &sourcePath) {
+  mSourceCode = loadText(sourcePath);
 }
 
-void Shader::compile(const char *sourceCode) {
+void Shader::compile() {
+  const char *sourceCode = mSourceCode.c_str();
+
   glShaderSource(mID, 1, &sourceCode, NULL);
   glCompileShader(mID);
 
