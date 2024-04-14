@@ -10,7 +10,7 @@ private:
 
 public:
   CloseWindow(GLFWwindow *window);
-  virtual ~CloseWindow();
+  ~CloseWindow() override;
 
-  virtual void execute() override;
+  void execute() override;
 };
