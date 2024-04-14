@@ -1,5 +1,4 @@
-#ifndef __TEX_COORDS_H__
-#define __TEX_COORDS_H__
+#pragma once
 
 class TexCoords {
 private:
@@ -11,5 +10,3 @@ public:
   float getS() const { return mS; }
   float getT() const { return mT; }
 };
-
-#endif

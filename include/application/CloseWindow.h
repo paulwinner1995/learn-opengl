@@ -1,5 +1,4 @@
-#ifndef __CLOSE_WINDOW_H__
-#define __CLOSE_WINDOW_H__
+#pragma once
 
 #include "application/Command.h"
 
@@ -15,5 +14,3 @@ public:
 
   virtual void execute() override;
 };
-
-#endif

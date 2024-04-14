@@ -1,5 +1,4 @@
-#ifndef __RENDERER_H__
-#define __RENDERER_H__
+#pragma once
 
 #include <initializer_list>
 #include <vector>
@@ -25,5 +24,3 @@ public:
   void init();
   void render();
 };
-
-#endif

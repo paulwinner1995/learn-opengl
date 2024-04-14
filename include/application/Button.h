@@ -1,5 +1,4 @@
-#ifndef __BUTTON_H__
-#define __BUTTON_H__
+#pragma once
 
 class GLFWwindow;
 class ICommand;
@@ -18,5 +17,3 @@ public:
   bool pressed() const;
   void execute();
 };
-
-#endif

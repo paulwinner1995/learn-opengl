@@ -1,5 +1,4 @@
-#ifndef __SHADER_PROGRAM_H__
-#define __SHADER_PROGRAM_H__
+#pragma once
 
 #include <initializer_list>
 
@@ -17,5 +16,3 @@ public:
   void setUniformVariable(const char *name, float value);
   void setUniformVariable(const char *name, int value);
 };
-
-#endif

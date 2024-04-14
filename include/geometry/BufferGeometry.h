@@ -1,5 +1,4 @@
-#ifndef __BUFFER_GEOMETRY_H__
-#define __BUFFER_GEOMETRY_H__
+#pragma once
 
 #include "primitives/Vertex.h"
 #include <glad/glad.h>
@@ -37,5 +36,3 @@ public:
   void init();
   void draw();
 };
-
-#endif

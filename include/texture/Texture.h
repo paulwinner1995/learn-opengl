@@ -1,5 +1,4 @@
-#ifndef __TEXTURE_H__
-#define __TEXTURE_H__
+#pragma once
 
 #include <string>
 
@@ -69,5 +68,3 @@ private:
   int  convert(const Wrapping &wrapping) const;
   int  convert(const Filter &filter) const;
 };
-
-#endif

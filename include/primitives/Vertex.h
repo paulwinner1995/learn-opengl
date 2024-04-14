@@ -1,5 +1,4 @@
-#ifndef __VERTEX_H__
-#define __VERTEX_H__
+#pragma once
 
 #include "math/Vector.h"
 #include "primitives/TexCoords.h"
@@ -16,5 +15,3 @@ public:
   const Vector    &getPosition() const { return mPosition; }
   const TexCoords &getTexCoords() const { return mTexCoords; }
 };
-
-#endif

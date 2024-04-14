@@ -1,5 +1,4 @@
-#ifndef __COMMAND_H__
-#define __COMMAND_H__
+#pragma once
 
 class ICommand {
 public:
@@ -7,5 +6,3 @@ public:
   virtual ~ICommand(){};
   virtual void execute() = 0;
 };
-
-#endif

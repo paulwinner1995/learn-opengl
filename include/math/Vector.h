@@ -1,5 +1,4 @@
-#ifndef __VECTOR_H__
-#define __VECTOR_H__
+#pragma once
 
 class Vector {
 private:
@@ -13,5 +12,3 @@ public:
   float getY() const { return mY; }
   float getZ() const { return mZ; }
 };
-
-#endif
