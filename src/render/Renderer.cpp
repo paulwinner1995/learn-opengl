@@ -6,9 +6,8 @@
 
 #include <string>
 
-Renderer::Renderer(const std::initializer_list<Shader>         &shaders,
-                   const std::initializer_list<Texture>        &textures,
-                   const std::initializer_list<BufferGeometry> &geometries) {
+Renderer::Renderer(const Shades &shaders, const Textures &textures,
+                   const Geometries &geometries) : mixParam{0.2f} {
   program = new ShaderProgram(shaders);
 
   for (const auto &texture : textures) {
@@ -36,6 +35,7 @@ void Renderer::init() {
 
 void Renderer::render() {
   program->apply();
+  program->setUniformVariable("mixParam", mixParam);
 
   unsigned int textureUnit = 0;
   for (auto &texture : textures) {
@@ -45,4 +45,11 @@ void Renderer::render() {
   for (auto &geometry : geometries) {
     geometry.draw();
   }
+}
+
+void Renderer::updateMixParam(float step) {
+  mixParam +=step;
+
+  if (mixParam > 1.0f) mixParam = 1.0f;
+  if (mixParam < 0.0f) mixParam = 0.0f;
 }

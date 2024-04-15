@@ -8,18 +8,23 @@ class Shader;
 class ShaderProgram;
 class Texture;
 
+using Shades     = std::initializer_list<Shader>;
+using Textures   = std::initializer_list<Texture>;
+using Geometries = std::initializer_list<BufferGeometry>;
+
 class Renderer {
 private:
   ShaderProgram              *program;
   std::vector<Texture>        textures;
   std::vector<BufferGeometry> geometries;
+  float                       mixParam;
 
 public:
-  Renderer(const std::initializer_list<Shader>         &shaders,
-           const std::initializer_list<Texture>        &textures,
-           const std::initializer_list<BufferGeometry> &geometries);
+  Renderer(const Shades &shaders, const Textures &textures,
+           const Geometries &geometries);
   ~Renderer();
 
   void init();
   void render();
+  void updateMixParam(float step);
 };
