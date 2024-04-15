@@ -1,6 +1,7 @@
 #include "primitives/Vertex.h"
 
 Vertex::Vertex(const Vector &position, const TexCoords &texCoords) :
-    position{position}, texCoords{texCoords} {};
+    position {position},
+    texCoords {texCoords} {};
 
-Vertex::~Vertex() {}
+Vertex::~Vertex() { }

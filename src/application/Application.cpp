@@ -1,4 +1,5 @@
 #include "application/Application.h"
+
 #include "application/Button.h"
 #include "application/CloseWindow.h"
 #include "render/Renderer.h"
@@ -11,7 +12,8 @@
 
 Application::Application(const char *title, unsigned int width,
                          unsigned int height) :
-    windowWidth{width}, windowHeight{height} {
+    windowWidth {width},
+    windowHeight {height} {
   // glfw: инициализация и конфигурирование
   glfwInit();
   glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);

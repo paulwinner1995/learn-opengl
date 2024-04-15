@@ -1,8 +1,10 @@
 #include "geometry/BufferGeometry.h"
+
 #include <cassert>
 
 BufferGeometry::BufferGeometry(int vertices, int indices) :
-    numOfVert(vertices), bufLength(vertices * ATTRIBUTES_LENGTH),
+    numOfVert(vertices),
+    bufLength(vertices * ATTRIBUTES_LENGTH),
     idxLength(indices) {
   std::cout << "BufferGeometry::constructor::default" << std::endl;
 
@@ -10,9 +12,8 @@ BufferGeometry::BufferGeometry(int vertices, int indices) :
   idx = new unsigned int[idxLength];
 }
 
-BufferGeometry::BufferGeometry(
-    const std::initializer_list<Vertex>       &vertices,
-    const std::initializer_list<unsigned int> &indices) :
+BufferGeometry::BufferGeometry(const Vertices &vertices,
+                               const Indices  &indices) :
     BufferGeometry(vertices.size(), indices.size()) {
   // Populate buffer with vertex attributes
   const unsigned int step      = ATTRIBUTES_LENGTH;
@@ -38,7 +39,7 @@ BufferGeometry::BufferGeometry(
 
     s += step, t += step;
   }
-  // Populate indexes
+  // Populate indices
   unsigned int i = 0;
   for (const auto &index : indices) {
     idx[i++] = index;
@@ -46,8 +47,9 @@ BufferGeometry::BufferGeometry(
 }
 
 BufferGeometry::BufferGeometry(const BufferGeometry &src) :
-    numOfVert{src.numOfVert}, bufLength{src.bufLength},
-    idxLength{src.idxLength} {
+    numOfVert {src.numOfVert},
+    bufLength {src.bufLength},
+    idxLength {src.idxLength} {
   std::cout << "BufferGeometry::constructor::copy" << std::endl;
 
   buf = new float[bufLength];
@@ -64,8 +66,9 @@ BufferGeometry::BufferGeometry(const BufferGeometry &src) :
 }
 
 BufferGeometry::BufferGeometry(BufferGeometry &&src) noexcept :
-    numOfVert{src.numOfVert}, bufLength{src.bufLength},
-    idxLength{src.idxLength} {
+    numOfVert {src.numOfVert},
+    bufLength {src.bufLength},
+    idxLength {src.idxLength} {
   std::cout << "BufferGeometry::constructor::move" << std::endl;
 
   buf = src.buf;
@@ -77,7 +80,7 @@ BufferGeometry::BufferGeometry(BufferGeometry &&src) noexcept :
 
 BufferGeometry::~BufferGeometry() {
   std::cout << "BufferGeometry::release" << std::endl;
-  
+
   // Release resources
   if (initialized) {
     glDeleteVertexArrays(1, &vertArrObj);

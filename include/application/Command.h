@@ -2,7 +2,7 @@
 
 class ICommand {
 public:
-  ICommand(){};
-  virtual ~ICommand(){};
+  ICommand() {};
+  virtual ~ICommand() {};
   virtual void execute() = 0;
 };

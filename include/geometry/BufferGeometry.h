@@ -1,9 +1,13 @@
 #pragma once
 
 #include "primitives/Vertex.h"
+
 #include <glad/glad.h>
 #include <initializer_list>
 #include <iostream>
+
+using Vertices = std::initializer_list<Vertex>;
+using Indices  = std::initializer_list<unsigned int>;
 
 class BufferGeometry {
 private:
@@ -27,8 +31,7 @@ private:
   void printVertices();
 
 public:
-  BufferGeometry(const std::initializer_list<Vertex>       &vertices,
-                 const std::initializer_list<unsigned int> &indices);
+  BufferGeometry(const Vertices &vertices, const Indices &indices);
   BufferGeometry(const BufferGeometry &src);
   BufferGeometry(BufferGeometry &&src) noexcept;
   ~BufferGeometry();

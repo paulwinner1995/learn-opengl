@@ -1,11 +1,12 @@
 #include "render/ShaderProgram.h"
+
 #include "render/Shader.h"
 
 #include <cassert>
 #include <glad/glad.h>
 #include <iostream>
 
-ShaderProgram::ShaderProgram(const std::initializer_list<Shader> &shaders) {
+ShaderProgram::ShaderProgram(const Shades &shaders) {
   id = glCreateProgram();
 
   for (const auto &shader : shaders) {
@@ -22,12 +23,12 @@ ShaderProgram::ShaderProgram(const std::initializer_list<Shader> &shaders) {
     char      errorDetail[bufSize];
 
     glGetProgramInfoLog(id, bufSize, NULL, errorDetail);
-    std::cerr << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n"
+    std::cerr << "ERROR::SHADER::PROGRAM::LINKING_FAILED" << std::endl
               << errorDetail << std::endl;
   }
 }
 
-ShaderProgram::~ShaderProgram() {}
+ShaderProgram::~ShaderProgram() { }
 
 void ShaderProgram::apply() { glUseProgram(id); }
 

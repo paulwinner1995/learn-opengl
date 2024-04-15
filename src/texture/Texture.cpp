@@ -1,12 +1,13 @@
 #include "texture/Texture.h"
 
 #include "stb/stb_image.h"
+
 #include <cassert>
 #include <glad/glad.h>
 #include <iostream>
 
 Texture::Texture(const std::string &imagePath, bool alphaChanel) :
-    alphaChanel{alphaChanel} {
+    alphaChanel {alphaChanel} {
   std::cout << "Texture::constructor::default" << std::endl;
 
   load(imagePath);
@@ -14,8 +15,11 @@ Texture::Texture(const std::string &imagePath, bool alphaChanel) :
 }
 
 Texture::Texture(const Texture &src) :
-    id{src.id}, alphaChanel{src.alphaChanel}, width{src.width},
-    height{src.height}, nrChanels{src.nrChanels} {
+    id {src.id},
+    alphaChanel {src.alphaChanel},
+    width {src.width},
+    height {src.height},
+    nrChanels {src.nrChanels} {
   // TODO: Figure out what wrong here and implement it correctly
   imageData  = new unsigned char;
   *imageData = *src.imageData;
@@ -25,8 +29,11 @@ Texture::Texture(const Texture &src) :
 }
 
 Texture::Texture(Texture &&src) noexcept :
-    id{src.id}, alphaChanel{src.alphaChanel}, width{src.width},
-    height{src.height}, nrChanels{src.nrChanels} {
+    id {src.id},
+    alphaChanel {src.alphaChanel},
+    width {src.width},
+    height {src.height},
+    nrChanels {src.nrChanels} {
   std::cout << "Texture::constructor::move->" << &src.imageData << std::endl;
 
   imageData     = src.imageData;

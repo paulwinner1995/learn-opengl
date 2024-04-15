@@ -17,10 +17,10 @@ private:
 
 public:
   UpdateMixParam(Renderer *renderer, float step) :
-      renderer{renderer},
-      step{step} {}
+      renderer {renderer},
+      step {step} { }
 
-  ~UpdateMixParam() override {}
+  ~UpdateMixParam() override { }
 
   void execute() override { renderer->updateMixParam(step); }
 };

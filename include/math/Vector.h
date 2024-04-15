@@ -6,7 +6,7 @@ private:
 
 public:
   Vector(float x = 0.0f, float y = 0.0f, float z = 0.0f);
-  ~Vector(){};
+  ~Vector() {};
 
   float getX() const { return x; }
   float getY() const { return y; }

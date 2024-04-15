@@ -4,12 +4,14 @@
 
 class Shader;
 
+using Shades = std::initializer_list<Shader>;
+
 class ShaderProgram {
 private:
   unsigned int id;
 
 public:
-  ShaderProgram(const std::initializer_list<Shader> &shaders);
+  ShaderProgram(const Shades &shaders);
   ~ShaderProgram();
 
   void apply();

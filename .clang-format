@@ -7,8 +7,14 @@ AlignConsecutiveDeclarations:
 BraceWrapping: 
   AfterClass: false
 BreakConstructorInitializers: AfterColon 
+IncludeBlocks: Regroup
 IndentCaseLabels: true
 InsertBraces: true
+InsertNewlineAtEOF: true
+PackConstructorInitializers: CurrentLine
+SortIncludes: CaseSensitive
 SpaceBeforeAssignmentOperators: true
+SpaceBeforeCpp11BracedList: true
 SpaceBeforeCtorInitializerColon: true
 SpaceBeforeInheritanceColon: true
+SpaceInEmptyBlock: true

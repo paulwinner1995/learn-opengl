@@ -1,11 +1,12 @@
 #include "render/Shader.h"
+
 #include "file/loader.h"
 
 #include <glad/glad.h>
 #include <iostream>
 
 Shader::Shader(const Shader::Type type, const std::string &sourcePath) :
-    type{type} {
+    type {type} {
   init();
   load(sourcePath);
   compile();

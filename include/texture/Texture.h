@@ -5,32 +5,56 @@
 class Texture {
 public:
   enum class Wrapping {
-    REPEAT,          // Default behaviour. Repeat texture picture.
-    MIRRORED_REPEAT, // Same that REPEAT, but picture is mirrored for each
-                     // repeat.
-    CLAMP_TO_EDGE,   // Coords outside (0,1) range are casting to this range.
-                     // Texture picture edges are stretching.
-    CLAMP_TO_BORDER  // Coords outside the (0, 1) range fill out with user
-                     // defined color of border.
+    /**
+     * Default behaviour. Repeat texture picture.
+     */
+    REPEAT,
+    /**
+     * Same that REPEAT, but picture is mirrored for each repeat.
+     */
+    MIRRORED_REPEAT,
+    /**
+     * Coords outside (0,1) range are casting to this range. Texture picture
+     * edges are stretching.
+     */
+    CLAMP_TO_EDGE,
+    /**
+     * Coords outside the (0, 1) range fill out with user defined color of
+     * border.
+     */
+    CLAMP_TO_BORDER
   };
 
   enum class Filter {
-    NEAREST, // Selects color of nearest texel (nearest neighbour method).
-    LINEAR, // Accepts interpolated value of texture coords of neighbour texels,
-            // then approximate color between texels. Nearest texel affects
-            // most.
-    NEAREST_MIPMAP_NEAREST, // Accepts nearest mipmap texture corresponded to
-                            // pixel size and uses interpolation by nearest
-                            // neighbour method for texture sampling.
-    LINEAR_MIPMAP_NEAREST,  // Uses nearest mipmap-level and sampled with linear
-                            // interpolation method.
-    NEAREST_MIPMAP_LINEAR,  // Linear interpolation between two mipmap textures
-                           // which correspond to pixel size most accurate, then
-                           // sampling of interpolated level by nearest
-                           // neighbour method.
-    LINEAR_MIPMAP_LINEAR // Linear interpolation between two nearest mipmap
-                         // textures, then sampling of interpolated level by
-                         // linear interpolation method.
+    /**
+     * Selects color of nearest texel (nearest neighbour method).
+     */
+    NEAREST,
+    /**
+     * Accepts interpolated value of texture coords of neighbour texels, then
+     * approximate color between texels. Nearest texel affects most.
+     */
+    LINEAR,
+    /**
+     * Accepts nearest mipmap texture corresponded to pixel size and uses
+     * interpolation by nearest neighbour method for texture sampling.
+     */
+    NEAREST_MIPMAP_NEAREST,
+    /**
+     * Uses nearest mipmap-level and sampled with linear interpolation method.
+     */
+    LINEAR_MIPMAP_NEAREST,
+    /**
+     * Linear interpolation between two mipmap textures which correspond to
+     * pixel size most accurate, then sampling of interpolated level by nearest
+     * neighbour method.
+     */
+    NEAREST_MIPMAP_LINEAR,
+    /**
+     * Linear interpolation between two nearest mipmap textures, then sampling
+     * of interpolated level by linear interpolation method.
+     */
+    LINEAR_MIPMAP_LINEAR
   };
 
 private:
