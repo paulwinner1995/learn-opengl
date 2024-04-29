@@ -3,7 +3,7 @@
     {
       "label": "Build",
       "type": "shell",
-      "command": "make build",
+      "command": "cmake --build build",
       "group": {
         "kind": "build",
         "isDefault": true
