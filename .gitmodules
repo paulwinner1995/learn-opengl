@@ -1,0 +1,3 @@
+[submodule "Core/lib/glfw"]
+	path = Core/lib/glfw
+	url = https://github.com/glfw/glfw.git
