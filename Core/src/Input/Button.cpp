@@ -1,20 +1,17 @@
 #include "SGE/Input/Button.h"
-#include "SGE/Action/Command.h"
 
-#include <GLFW/glfw3.h>
+#include "SGE/Action/Command.h"
+#include "SGE/Window.h"
 
 namespace sge {
-  Button::Button(GLFWwindow *window, unsigned int keyCode, ICommand *command) :
+  Button::Button(Window *window, unsigned int keyCode, ICommand &command) :
       window {window},
       keyCode {keyCode},
-      command {command} { }
+      command {&command} { }
 
   Button::~Button() { }
 
-  bool Button::pressed() const {
-    // TODO: Add correct typecast here
-    return glfwGetKey(window, keyCode) == GLFW_PRESS;
-  }
+  bool Button::pressed() const { return window->keyPressed(keyCode); }
 
   void Button::execute() { command->execute(); }
 } // namespace sge

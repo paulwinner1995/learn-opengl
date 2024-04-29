@@ -1,71 +1,42 @@
 #include "SGE/Application.h"
 
-#include "SGE/Input/Button.h"
 #include "SGE/Action/CloseWindow.h"
+#include "SGE/Input/Button.h"
 #include "SGE/Render/Renderer.h"
+#include "SGE/Window.h"
 
-// clang-format off
 #include <glad/glad.h>
-// clang-format on
-#include <GLFW/glfw3.h>
 #include <iostream>
+
+#define KEY_ESCAPE 256
 
 namespace sge {
 
   Application::Application(const char *title, unsigned int width,
-                           unsigned int height) :
-      windowWidth {width},
-      windowHeight {height} {
-    // glfw: инициализация и конфигурирование
-    glfwInit();
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-#ifdef __APPLE__
-    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
-#endif
-
-    // glfw: создание окна
-    window = glfwCreateWindow(windowWidth, windowHeight, title, NULL, NULL);
-
-    if (window == NULL) {
-      std::cerr << "Failed to create GLFW window" << std::endl;
-      glfwTerminate();
-      // TODO: Throw and error
-    }
-
-    glfwMakeContextCurrent(window);
-    glfwSetFramebufferSizeCallback(window, onWindowResize);
-
-    // glad: загрузка всех указателей на OpenGL-функции
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-      std::cerr << "Failed to initialize GLAD" << std::endl;
-      // TODO: Throw and error
-    }
-
-    closeWindow = new CloseWindow(window);
-    buttons.push_back(Button(window, GLFW_KEY_ESCAPE, closeWindow));
+                           unsigned int height) {
+    window = new Window(title, width, height);
+    CloseWindow command(window);
+    // closeWindow = new CloseWindow(window);
+    buttons.push_back(Button(window, KEY_ESCAPE, command));
   }
 
   Application::~Application() {
-    delete closeWindow;
-    // glfw: завершение, освобождение всех ранее задействованных GLFW-ресурсов
-    glfwTerminate();
+    // delete closeWindow;
+    delete window;
   }
 
   void Application::run() {
+    onInit();
     renderer->init();
     // Раскомментируйте следующую строку для отрисовки полигонов в режиме
     // каркаса glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); Цикл рендеринга
-    while (!glfwWindowShouldClose(window)) {
+    while (window->isActive()) {
+      // while (!glfwWindowShouldClose(window)) {
       // Обработка ввода
       processInput();
       render();
-      // glfw: обмен содержимым front- и back-буферов. Отслеживание событий
-      // ввода/вывода (была ли нажата/отпущена кнопка, перемещен курсор мыши и
-      // т.п.)
-      glfwSwapBuffers(window);
-      glfwPollEvents();
+      onFrameChange();
+      window->onFrameChange();
     }
   }
 
@@ -91,17 +62,7 @@ namespace sge {
     this->renderer = renderer;
   }
 
-  void Application::addKeyCommand(unsigned int keyCode, ICommand *command) {
+  void Application::addKeyCommand(unsigned int keyCode, ICommand &command) {
     buttons.push_back(Button(window, keyCode, command));
-  }
-
-  // glfw: всякий раз, когда изменяются размеры окна (пользователем или
-  // операционной системой), вызывается данная callback-функция
-  void onWindowResize(GLFWwindow *window, int width, int height) {
-    // Убеждаемся, что окно просмотра соответствует новым размерам окна.
-    // Обратите внимание, высота окна на Retina-дисплеях будет значительно
-    // больше, чем указано в программе
-    // TODO: Обновить width и height окна в полях класса Application
-    glViewport(0, 0, width, height);
   }
 } // namespace sge

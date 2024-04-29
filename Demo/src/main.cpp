@@ -54,8 +54,8 @@ int main() {
   UpdateMixParam increaseMixParam(&renderer, 0.01f);
   UpdateMixParam decreaseMixParam(&renderer, -0.01f);
 
-  app.addKeyCommand(KEY_UP, &increaseMixParam);
-  app.addKeyCommand(KEY_DOWN, &decreaseMixParam);
+  app.addKeyCommand(KEY_UP, increaseMixParam);
+  app.addKeyCommand(KEY_DOWN, decreaseMixParam);
   app.setRenderer(&renderer);
 
   app.run();

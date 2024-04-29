@@ -2,23 +2,16 @@
 
 #include <vector>
 
-class GLFWwindow;
-
 namespace sge {
-  class Renderer;
-  class ICommand;
   class Button;
-
-  void onWindowResize(GLFWwindow *window, int width, int height);
+  class ICommand;
+  class Renderer;
+  class Window;
 
   class Application {
   private:
-    unsigned int windowWidth;
-    unsigned int windowHeight;
-
-    GLFWwindow *window;
-    Renderer   *renderer;
-    ICommand   *closeWindow;
+    Window   *window;
+    Renderer *renderer;
 
     std::vector<Button> buttons;
 
@@ -29,7 +22,11 @@ namespace sge {
     void run();
 
     void setRenderer(Renderer *render);
-    void addKeyCommand(unsigned int keyCode, ICommand *command);
+    void addKeyCommand(unsigned int keyCode, ICommand &command);
+
+  protected:
+    virtual void onInit() {};
+    virtual void onFrameChange() {};
 
   private:
     void processInput();

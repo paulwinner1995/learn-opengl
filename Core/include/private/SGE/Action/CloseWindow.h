@@ -2,15 +2,15 @@
 
 #include "SGE/Action/Command.h"
 
-class GLFWwindow;
-
 namespace sge {
+  class Window;
+  
   class CloseWindow final : public ICommand {
   private:
-    GLFWwindow *window;
+    Window *window;
 
   public:
-    CloseWindow(GLFWwindow *window);
+    CloseWindow(Window *window);
     ~CloseWindow() override;
 
     void execute() override;

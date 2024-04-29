@@ -1,10 +1,10 @@
 #include "SGE/Action/CloseWindow.h"
 
-#include <GLFW/glfw3.h>
+#include "SGE/Window.h"
 
 namespace sge {
-  CloseWindow::CloseWindow(GLFWwindow *window) : window {window} { }
+  CloseWindow::CloseWindow(Window *window) : window(window) { }
   CloseWindow::~CloseWindow() {};
 
-  void CloseWindow::execute() { glfwSetWindowShouldClose(window, true); }
+  void CloseWindow::execute() { window->close(); }
 } // namespace sge
