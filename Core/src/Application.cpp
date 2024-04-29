@@ -16,7 +16,6 @@ namespace sge {
                            unsigned int height) {
     window = new Window(title, width, height);
     CloseWindow command(window);
-    // closeWindow = new CloseWindow(window);
     buttons.push_back(Button(window, KEY_ESCAPE, command));
   }
 
@@ -27,17 +26,22 @@ namespace sge {
 
   void Application::run() {
     onInit();
-    renderer->init();
     // Раскомментируйте следующую строку для отрисовки полигонов в режиме
     // каркаса glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); Цикл рендеринга
     while (window->isActive()) {
-      // while (!glfwWindowShouldClose(window)) {
       // Обработка ввода
       processInput();
-      render();
       onFrameChange();
       window->onFrameChange();
     }
+  }
+
+  void Application::onInit() { renderer->init(); }
+
+  void Application::onFrameChange() {
+    renderer->setClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+    renderer->clearColorBuffer();
+    renderer->render();
   }
 
   // Обработка всех событий ввода: запрос GLFW о нажатии/отпускании клавиш на
@@ -48,14 +52,6 @@ namespace sge {
         button.execute();
       }
     }
-  }
-
-  void Application::render() {
-    // Выполнение рендеринга
-    glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-    glClear(GL_COLOR_BUFFER_BIT);
-
-    renderer->render();
   }
 
   void Application::setRenderer(Renderer *renderer) {

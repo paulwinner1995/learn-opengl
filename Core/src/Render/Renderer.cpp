@@ -5,6 +5,7 @@
 #include "SGE/Render/ShaderProgram.h"
 #include "SGE/Texture/Texture.h"
 
+#include <glad/glad.h>
 #include <string>
 
 namespace sge {
@@ -60,4 +61,9 @@ namespace sge {
     }
   }
 
+  void Renderer::clearColorBuffer() { glClear(GL_COLOR_BUFFER_BIT); }
+
+  void Renderer::setClearColor(float r, float g, float b, float a) {
+    glClearColor(r, g, b, a);
+  }
 } // namespace sge

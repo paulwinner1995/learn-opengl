@@ -28,5 +28,8 @@ namespace sge {
     void init();
     void render();
     void updateMixParam(float step);
+    void clearColorBuffer();
+
+    void setClearColor(float r, float g, float b, float a);
   };
 } // namespace sge

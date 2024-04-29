@@ -25,11 +25,10 @@ namespace sge {
     void addKeyCommand(unsigned int keyCode, ICommand &command);
 
   protected:
-    virtual void onInit() {};
-    virtual void onFrameChange() {};
+    virtual void onInit();
+    virtual void onFrameChange();
 
   private:
     void processInput();
-    void render();
   };
 } // namespace sge
