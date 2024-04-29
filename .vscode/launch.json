@@ -8,7 +8,7 @@
       "name": "Launch",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/bin/main",
+      "program": "${workspaceFolder}/Demo/bin/demo",
       "args": [],
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
