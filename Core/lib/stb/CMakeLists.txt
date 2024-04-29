@@ -1,10 +1,11 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.15)
 
 project(stb)
 
-add_library(stb STATIC 
-    includes/stb/stb_image.h
-    src/stb_image.cpp
-)
+add_library(stb STATIC)
 
-target_include_directories(stb PUBLIC includes)
+target_include_directories(stb PUBLIC include)
+target_sources(stb 
+    PRIVATE src/stb_image.cpp
+    PUBLIC  include/stb/stb_image.h
+)
