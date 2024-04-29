@@ -1,7 +1,7 @@
 #include "SGE/Application.h"
 
-#include "SGE/input/Button.h"
-#include "SGE/action/CloseWindow.h"
+#include "SGE/Input/Button.h"
+#include "SGE/Action/CloseWindow.h"
 #include "SGE/Render/Renderer.h"
 
 // clang-format off

@@ -1,4 +1,4 @@
-#include "SGE/action/CloseWindow.h"
+#include "SGE/Action/CloseWindow.h"
 
 #include <GLFW/glfw3.h>
 
