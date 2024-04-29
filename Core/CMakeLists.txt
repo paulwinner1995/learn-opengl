@@ -38,7 +38,9 @@ add_subdirectory(lib/glfw ${CMAKE_CURRENT_BINARY_DIR}/glfw)
 add_subdirectory(lib/glad ${CMAKE_CURRENT_BINARY_DIR}/glad)
 add_subdirectory(lib/stb  ${CMAKE_CURRENT_BINARY_DIR}/stb)
 
-target_include_directories(core PUBLIC includes)
+target_include_directories(core 
+    PUBLIC ${CMAKE_CURRENT_LIST_DIR}/includes
+)
 
 target_link_libraries(core PRIVATE glfw)
 target_link_libraries(core PRIVATE glad)
