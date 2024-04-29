@@ -1,45 +1,28 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.15)
 
 project(SGEngineCore)
 
-set(SGE_CORE_INCLUDES 
-    includes/SGE/Action/CloseWindow.h
-    includes/SGE/Action/Command.h
-    includes/SGE/File/Utils.h
-    includes/SGE/Geometry/BufferGeometry.h
-    includes/SGE/Input/Button.h
-    includes/SGE/Math/Vector.h
-    includes/SGE/Primitives/TexCoords.h
-    includes/SGE/Primitives/Vertex.h
-    includes/SGE/Render/Renderer.h
-    includes/SGE/Render/Shader.h
-    includes/SGE/Render/ShaderProgram.h
-    includes/SGE/Texture/Texture.h
-    includes/SGE/Application.h
-)
+set(PRIVATE_INCLUDE_DIR ${CMAKE_CURRENT_LIST_DIR}/include/private)
+set(PUBLIC_INCLUDE_DIR ${CMAKE_CURRENT_LIST_DIR}/include/public)
+set(SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR}/src)
 
-set(SGE_CORE_SOURCES 
-    src/Action/CloseWindow.cpp
-    src/File/Utils.cpp
-    src/Geometry/BufferGeometry.cpp
-    src/Input/Button.cpp
-    src/Math/Vector.cpp
-    src/Primitives/Vertex.cpp
-    src/Render/Renderer.cpp
-    src/Render/Shader.cpp
-    src/Render/ShaderProgram.cpp
-    src/Texture/Texture.cpp
-    src/Application.cpp
-)
-
-add_library(core STATIC ${SGE_CORE_INCLUDES} ${SGE_CORE_SOURCES})
+file(GLOB_RECURSE PRIVATE_HEADERS ${PRIVATE_INCLUDE_DIR}/*.h)
+file(GLOB_RECURSE PUBLIC_HEADERS ${PUBLIC_INCLUDE_DIR}/*.h)
+file(GLOB_RECURSE SOURCES ${SOURCE_DIR}/*.cpp)
 
 add_subdirectory(lib/glfw ${CMAKE_CURRENT_BINARY_DIR}/glfw)
 add_subdirectory(lib/glad ${CMAKE_CURRENT_BINARY_DIR}/glad)
 add_subdirectory(lib/stb  ${CMAKE_CURRENT_BINARY_DIR}/stb)
 
+add_library(core STATIC)
+
+target_sources(core 
+    PRIVATE ${PRIVATE_HEADERS} ${SOURCES}
+    PUBLIC  ${PUBLIC_HEADERS}
+)
 target_include_directories(core 
-    PUBLIC ${CMAKE_CURRENT_LIST_DIR}/includes
+    PRIVATE ${PRIVATE_INCLUDE_DIR}
+    PUBLIC  ${PUBLIC_INCLUDE_DIR}
 )
 
 target_link_libraries(core PRIVATE glfw)
