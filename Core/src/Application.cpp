@@ -24,7 +24,7 @@ namespace sge {
     delete window;
   }
 
-  void Application::run() {
+  int Application::run() {
     onInit();
     // Раскомментируйте следующую строку для отрисовки полигонов в режиме
     // каркаса glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); Цикл рендеринга
@@ -34,6 +34,8 @@ namespace sge {
       onFrameChange();
       window->onFrameChange();
     }
+
+    return 0;
   }
 
   void Application::onInit() { renderer->init(); }

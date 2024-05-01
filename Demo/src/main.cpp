@@ -1,3 +1,4 @@
+#include "Action/UpdateMixParam.h"
 #include "SGE/Action/Command.h"
 #include "SGE/Application.h"
 #include "SGE/Geometry/BufferGeometry.h"
@@ -12,21 +13,6 @@
 #define KEY_UP 265
 
 using namespace sge;
-
-class UpdateMixParam final : public ICommand {
-private:
-  Renderer   *renderer;
-  const float step;
-
-public:
-  UpdateMixParam(Renderer *renderer, float step) :
-      renderer {renderer},
-      step {step} { }
-
-  ~UpdateMixParam() override { }
-
-  void execute() override { renderer->updateMixParam(step); }
-};
 
 int main() {
   Application app("Learn OpenGL", 800, 600);
@@ -57,8 +43,6 @@ int main() {
   app.addKeyCommand(KEY_UP, increaseMixParam);
   app.addKeyCommand(KEY_DOWN, decreaseMixParam);
   app.setRenderer(&renderer);
-
-  app.run();
-
-  return 0;
+  
+  return app.run();
 }

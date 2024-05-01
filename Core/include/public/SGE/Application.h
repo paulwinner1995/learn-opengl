@@ -19,7 +19,7 @@ namespace sge {
     Application(const char *title, unsigned int width, unsigned int height);
     ~Application();
 
-    void run();
+    int run();
 
     void setRenderer(Renderer *render);
     void addKeyCommand(unsigned int keyCode, ICommand &command);
