@@ -4,6 +4,8 @@ AlignConsecutiveAssignments:
   Enabled: true
 AlignConsecutiveDeclarations:
   Enabled: true
+AlignConsecutiveMacros:
+  Enabled: true
 BraceWrapping: 
   AfterClass: false
 BreakConstructorInitializers: AfterColon 

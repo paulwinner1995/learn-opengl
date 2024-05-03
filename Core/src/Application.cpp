@@ -3,13 +3,12 @@
 #include "SGE/Action/CloseWindow.h"
 #include "SGE/ApplicationListener.h"
 #include "SGE/Input/Button.h"
+#include "SGE/Input/Keys.h"
 #include "SGE/Render/Renderer.h"
 #include "SGE/Window.h"
 
 #include <glad/glad.h>
 #include <iostream>
-
-#define KEY_ESCAPE 256
 
 namespace sge {
 
@@ -20,7 +19,7 @@ namespace sge {
     renderer    = new Renderer();
     closeWindow = new CloseWindow(window);
 
-    addKeyCommand(KEY_ESCAPE, *closeWindow);
+    addKeyCommand(KEY_ESC, *closeWindow);
   }
 
   Application::~Application() {

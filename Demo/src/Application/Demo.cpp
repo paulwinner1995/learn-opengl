@@ -2,14 +2,12 @@
 
 #include "Action/UpdateMixFactor.h"
 #include "SGE/Geometry/BufferGeometry.h"
+#include "SGE/Input/Keys.h"
 #include "SGE/Math/Vector.h"
 #include "SGE/Primitives/TexCoords.h"
 #include "SGE/Primitives/Vertex.h"
 #include "SGE/Render/Renderer.h"
 #include "SGE/Texture/Texture.h"
-
-#define KEY_DOWN 264
-#define KEY_UP 265
 
 Demo::Demo() :
     rectangle(
