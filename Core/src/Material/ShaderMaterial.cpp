@@ -3,7 +3,6 @@
 #include "SGE/Render/Shader.h"
 
 #include <cassert>
-#include <array>
 #include <glad/glad.h>
 #include <iostream>
 
