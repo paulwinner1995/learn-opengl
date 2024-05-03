@@ -3,6 +3,7 @@
 #include "SGE/Render/Shader.h"
 
 #include <cassert>
+#include <array>
 #include <glad/glad.h>
 #include <iostream>
 
@@ -26,11 +27,11 @@ namespace sge {
   };
 
   void ShaderMaterial::init() {
-    vert->init();
-    vert->compile();
-
-    frag->init();
-    frag->compile();
+    // TODO: Figure out why it works
+    for (auto &shader : {vert, frag}) {
+      shader->init();
+      shader->compile();
+    }
 
     initProgram();
   }
