@@ -11,9 +11,7 @@ namespace sge {
   Texture::Texture(const std::string &imagePath, bool alphaChanel) :
       alphaChanel {alphaChanel} {
     std::cout << "Texture::constructor::default" << std::endl;
-
     load(imagePath);
-    init();
   }
 
   Texture::Texture(const Texture &src) :

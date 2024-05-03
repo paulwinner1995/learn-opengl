@@ -4,29 +4,30 @@
 
 namespace sge {
   class Button;
+  class IApplicationListener;
   class ICommand;
   class Renderer;
   class Window;
 
   class Application {
   private:
-    Window   *window;
-    Renderer *renderer;
+    Window               *window;
+    Renderer             *renderer;
+    IApplicationListener *listener;
+    ICommand             *closeWindow;
 
     std::vector<Button> buttons;
 
   public:
-    Application(const char *title, unsigned int width, unsigned int height);
+    Application(IApplicationListener &listener, const char *title,
+                unsigned int width, unsigned int height);
+    Application(const Application &src) = delete;
+    Application(Application &&src)      = delete;
     ~Application();
 
     int run();
 
-    void setRenderer(Renderer *render);
     void addKeyCommand(unsigned int keyCode, ICommand &command);
-
-  protected:
-    virtual void onInit();
-    virtual void onFrameChange();
 
   private:
     void processInput();

@@ -6,13 +6,14 @@ namespace sge {
 
   class Button {
   private:
-    const unsigned int keyCode;
+    const unsigned int code;
 
     Window   *window;
     ICommand *command;
 
   public:
-    Button(Window *window, unsigned int keyCode, ICommand &command);
+    Button(Window &window, ICommand &command, unsigned int code);
+    Button(const Button &src);
     ~Button();
 
     bool pressed() const;

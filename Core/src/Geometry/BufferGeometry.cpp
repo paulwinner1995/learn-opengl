@@ -1,6 +1,5 @@
 #include "SGE/Geometry/BufferGeometry.h"
 
-#include <cassert>
 #include <glad/glad.h>
 
 namespace sge {
@@ -81,8 +80,6 @@ namespace sge {
   }
 
   BufferGeometry::~BufferGeometry() {
-    std::cout << "BufferGeometry::release" << std::endl;
-
     // Release resources
     if (initialized) {
       glDeleteVertexArrays(1, &vertArrObj);
@@ -97,8 +94,9 @@ namespace sge {
   }
 
   void BufferGeometry::init() {
-    assert(!initialized && "BufferGeometry already initialized!");
-
+    if (initialized) {
+      // TODO: Throw an error to prevent double initialization
+    }
     // Generate gl objects
     glGenBuffers(1, &vertBufObj);
     glGenBuffers(1, &elemBufObj);
@@ -131,7 +129,9 @@ namespace sge {
   }
 
   void BufferGeometry::draw() {
-    assert(initialized && "BufferGeometry not initialized yet!");
+    if (!initialized) {
+      // TODO: Throw an error to prevent using not initialized geometry
+    }
 
     glBindVertexArray(vertArrObj);
     glDrawElements(GL_TRIANGLES, idxLength, GL_UNSIGNED_INT, 0);

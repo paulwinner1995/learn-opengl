@@ -13,16 +13,19 @@ namespace sge {
     const Type   type;
     std::string  sourceCode;
 
+    bool initialized = false;
+    bool compiled    = false;
+
   public:
     Shader(const Type type, const std::string &sourcePath);
     Shader(const Shader &src) = delete;
     ~Shader();
 
     unsigned int get() const { return id; };
+    void         init();
+    void         compile();
 
   private:
-    void init();
     void load(const std::string &sourcePath);
-    void compile();
   };
 } // namespace sge

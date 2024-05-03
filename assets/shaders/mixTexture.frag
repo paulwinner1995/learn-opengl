@@ -6,8 +6,8 @@ in vec2 texCoord;
 
 uniform sampler2D tex0;
 uniform sampler2D tex1;
-uniform float mixParam;
+uniform float factor;
 
 void main() {
-  fragmentColor = mix(texture(tex0, texCoord), texture(tex1, vec2(-texCoord.x, texCoord.y)), mixParam);
+  fragmentColor = mix(texture(tex0, texCoord), texture(tex1, vec2(-texCoord.x, texCoord.y)), factor);
 }

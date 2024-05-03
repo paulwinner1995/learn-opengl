@@ -79,6 +79,7 @@ namespace sge {
     Texture(Texture &&src) noexcept;
     ~Texture();
 
+    void init();
     void apply(unsigned int unit = 0);
 
     void setSAxisWrapping(const Wrapping &wrapping);
@@ -88,7 +89,6 @@ namespace sge {
     void setMagFilter(const Filter &filter);
 
   private:
-    void init();
     void load(const std::string &imagePath);
     int  convert(const Wrapping &wrapping) const;
     int  convert(const Filter &filter) const;
