@@ -22,6 +22,6 @@ namespace sge {
 
   private:
     void init();
-    void onResize(int width, int height);
+    void onResize(int w, int h);
   };
 } // namespace sge

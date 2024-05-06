@@ -38,6 +38,6 @@ namespace sge {
     ~BufferGeometry();
 
     void init();
-    void draw();
+    void draw() const;
   };
 } // namespace sge

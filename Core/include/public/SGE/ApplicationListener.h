@@ -6,8 +6,8 @@ namespace sge {
 
   class IApplicationListener {
   public:
-    IApplicationListener() {};
-    virtual ~IApplicationListener() {};
+    IApplicationListener()          = default;
+    virtual ~IApplicationListener() = default;
 
     virtual void onInit(Application &app)          = 0;
     virtual void onFrameChange(Renderer &renderer) = 0;

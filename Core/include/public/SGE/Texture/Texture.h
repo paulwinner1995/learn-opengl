@@ -71,10 +71,10 @@ namespace sge {
 
     int width;
     int height;
-    int nrChanels;
+    int nrChannels;
 
   public:
-    Texture(const std::string &imagePath, bool alphaChanel = false);
+    explicit Texture(const std::string &imagePath, bool alphaChanel = false);
     Texture(const Texture &src);
     Texture(Texture &&src) noexcept;
     ~Texture();
@@ -89,8 +89,8 @@ namespace sge {
     void setMagFilter(const Filter &filter);
 
   private:
-    void load(const std::string &imagePath);
-    int  convert(const Wrapping &wrapping) const;
-    int  convert(const Filter &filter) const;
+    void       load(const std::string &imagePath);
+    static int convert(const Wrapping &wrapping);
+    static int convert(const Filter &filter);
   };
 } // namespace sge

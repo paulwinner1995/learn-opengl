@@ -7,7 +7,6 @@
 #include "SGE/Render/Renderer.h"
 #include "SGE/Window.h"
 
-#include <glad/glad.h>
 #include <iostream>
 
 namespace sge {
@@ -53,6 +52,6 @@ namespace sge {
   }
 
   void Application::addKeyCommand(unsigned int keyCode, ICommand &command) {
-    buttons.push_back(Button(*window, command, keyCode));
+    buttons.emplace_back(*window, command, keyCode);
   }
 } // namespace sge

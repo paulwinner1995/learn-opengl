@@ -3,8 +3,8 @@
 namespace sge {
   class Material {
   public:
-    Material() {};
-    virtual ~Material() {};
+    Material()          = default;
+    virtual ~Material() = default;
 
     virtual void init()  = 0;
     virtual void apply() = 0;

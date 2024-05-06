@@ -5,9 +5,9 @@
 #include <glad/glad.h>
 
 namespace sge {
-  Renderer::Renderer() { }
+  Renderer::Renderer() = default;
 
-  Renderer::~Renderer() { }
+  Renderer::~Renderer() = default;
 
   void Renderer::render(const Object3D &object) { object.draw(); }
 

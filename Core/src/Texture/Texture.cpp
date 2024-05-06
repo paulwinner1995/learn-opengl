@@ -19,7 +19,7 @@ namespace sge {
       alphaChanel {src.alphaChanel},
       width {src.width},
       height {src.height},
-      nrChanels {src.nrChanels} {
+      nrChannels {src.nrChannels} {
     // TODO: Figure out what wrong here and implement it correctly
     imageData  = new unsigned char;
     *imageData = *src.imageData;
@@ -33,7 +33,7 @@ namespace sge {
       alphaChanel {src.alphaChanel},
       width {src.width},
       height {src.height},
-      nrChanels {src.nrChanels} {
+      nrChannels {src.nrChannels} {
     std::cout << "Texture::constructor::move->" << &src.imageData << std::endl;
 
     imageData     = src.imageData;
@@ -105,7 +105,7 @@ namespace sge {
   void Texture::load(const std::string &imagePath) {
     stbi_set_flip_vertically_on_load(true);
 
-    imageData = stbi_load(imagePath.c_str(), &width, &height, &nrChanels, 0);
+    imageData = stbi_load(imagePath.c_str(), &width, &height, &nrChannels, 0);
     if (!imageData) {
       std::cerr << "ERROR::TEXTURE::FAILED_TO_IMAGE: " << imagePath
                 << std::endl;
@@ -114,7 +114,7 @@ namespace sge {
     }
   }
 
-  int Texture::convert(const Wrapping &wrapping) const {
+  int Texture::convert(const Wrapping &wrapping) {
     switch (wrapping) {
       case Wrapping::REPEAT:
         return GL_REPEAT;
@@ -130,7 +130,7 @@ namespace sge {
     }
   }
 
-  int Texture::convert(const Filter &filter) const {
+  int Texture::convert(const Filter &filter) {
     switch (filter) {
       case Filter::NEAREST:
         return GL_NEAREST;

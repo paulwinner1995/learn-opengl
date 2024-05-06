@@ -10,8 +10,8 @@ namespace sge {
     Window *window;
 
   public:
-    CloseWindow(Window *window);
-    ~CloseWindow() override;
+    explicit CloseWindow(Window *window);
+    ~CloseWindow() override = default;
 
     void execute() override;
   };

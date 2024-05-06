@@ -51,11 +51,11 @@ namespace sge {
     }
   }
 
-  void Window::onResize(int width, int height) {
-    this->width  = width;
-    this->height = height;
+  void Window::onResize(int w, int h) {
+    this->width  = w;
+    this->height = h;
 
-    glViewport(0, 0, width, height);
+    glViewport(0, 0, w, h);
   }
 
   void Window::onFrameChange() {
@@ -69,7 +69,5 @@ namespace sge {
     return glfwGetKey(window, code) == GLFW_PRESS;
   }
 
-  bool Window::isActive() const {
-    return !glfwWindowShouldClose(window);
-  }
+  bool Window::isActive() const { return !glfwWindowShouldClose(window); }
 } // namespace sge

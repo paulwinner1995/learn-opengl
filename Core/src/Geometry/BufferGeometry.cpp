@@ -128,7 +128,7 @@ namespace sge {
     initialized = true;
   }
 
-  void BufferGeometry::draw() {
+  void BufferGeometry::draw() const {
     if (!initialized) {
       // TODO: Throw an error to prevent using not initialized geometry
     }

@@ -19,12 +19,12 @@ namespace sge {
     ShaderMaterial();
     ShaderMaterial(const std::string &vertShaderPath,
                    const std::string &fragShaderPath);
-    virtual ~ShaderMaterial();
+    ~ShaderMaterial() override;
 
     void init() override;
 
   protected:
-    void applyProgram();
+    void applyProgram() const;
 
     void setUniformVariable(const char *name, float value);
     void setUniformVariable(const char *name, int value);

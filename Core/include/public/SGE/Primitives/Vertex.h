@@ -10,9 +10,10 @@ namespace sge {
     const TexCoords texCoords;
 
   public:
-    Vertex(const Vector    &position  = Vector(),
-           const TexCoords &texCoords = TexCoords());
-    ~Vertex();
+    explicit Vertex(const Vector    &position  = Vector(),
+                    const TexCoords &texCoords = TexCoords());
+    ~Vertex() = default;
+
     const Vector    &getPosition() const { return position; }
     const TexCoords &getTexCoords() const { return texCoords; }
   };

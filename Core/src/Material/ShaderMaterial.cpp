@@ -35,7 +35,7 @@ namespace sge {
     initProgram();
   }
 
-  void ShaderMaterial::applyProgram() { glUseProgram(program); }
+  void ShaderMaterial::applyProgram() const { glUseProgram(program); }
 
   void ShaderMaterial::initProgram() {
     program = glCreateProgram();

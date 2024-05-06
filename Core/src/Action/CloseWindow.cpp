@@ -4,7 +4,6 @@
 
 namespace sge {
   CloseWindow::CloseWindow(Window *window) : window(window) { }
-  CloseWindow::~CloseWindow() {};
 
   void CloseWindow::execute() { window->close(); }
 } // namespace sge
