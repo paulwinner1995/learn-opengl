@@ -5,7 +5,7 @@
 #include <sstream>
 
 namespace sge {
-  const std::string loadText(const std::string &filePath) {
+  std::string loadText(const std::string &filePath) {
     std::ifstream sourceFile;
 
     sourceFile.exceptions(std::ifstream::failbit | std::ifstream::badbit);
@@ -21,7 +21,7 @@ namespace sge {
 
       // Конвертируем данные из потока в строковые переменные
       return strStream.str();
-    } catch (std::ifstream::failure e) {
+    } catch (std::ifstream::failure &e) {
       std::cerr << "ERROR::FILE::READING_FAILED:" << e.code() << std::endl;
       throw e;
     }
