@@ -21,7 +21,7 @@ public:
   Demo();
   Demo(const Demo &src) = delete;
   Demo(Demo &&src)      = delete;
-  ~Demo();
+  ~Demo() override;
 
   void onInit(Application &app) override;
   void onFrameChange(Renderer &renderer) override;

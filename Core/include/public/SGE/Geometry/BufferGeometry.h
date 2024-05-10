@@ -11,9 +11,15 @@ namespace sge {
 
   class BufferGeometry {
   private:
-    static const unsigned int POS_LENGTH = 3; // Vertex position block length
-    static const unsigned int TEX_LENGTH =
-        2; // Texture coordinates block length
+    /*
+     * Vertex position block length
+     */
+    static const unsigned int POS_LENGTH = 3;
+    /*
+     * Texture coordinates block length
+     */
+    static const unsigned int TEX_LENGTH = 2;
+
     static const unsigned int ATTRIBUTES_LENGTH = POS_LENGTH + TEX_LENGTH;
 
     const unsigned int numOfVert;
@@ -21,10 +27,19 @@ namespace sge {
     const unsigned int idxLength;
     float             *buf;
     unsigned int      *idx;
-    unsigned int       vertArrObj; // Vertex array object
-    unsigned int       vertBufObj; // Vertex buffer object
-    unsigned int       elemBufObj; // Element buffer object
-    bool               initialized = false;
+    /*
+     * Vertex array object
+     */
+    unsigned int vertArrObj;
+    /*
+     * Vertex buffer object
+     */
+    unsigned int vertBufObj;
+    /*
+     * Element buffer object
+     */
+    unsigned int elemBufObj;
+    bool         initialized = false;
 
   private:
     BufferGeometry(int vertices, int indices);

@@ -16,11 +16,11 @@ private:
 
 public:
   MixTextureMaterial(Texture &&tex0, Texture &&tex1, float factor);
-  ~MixTextureMaterial();
+  ~MixTextureMaterial() override;
 
   void init() override;
   void apply() override;
 
   float getFactor() const { return factor; }
-  void  setFactor(float factor) { this->factor = factor; }
+  void  setFactor(float f) { factor = f; }
 };
