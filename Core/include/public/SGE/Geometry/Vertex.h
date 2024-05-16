@@ -1,20 +1,20 @@
 #pragma once
 
 #include "SGE/Math/Vector.h"
-#include "SGE/Primitives/TexCoords.h"
+#include "SGE/Texture/UVEntry.h"
 
 namespace sge {
   class Vertex {
   private:
     const Vector4f  position;
-    const TexCoords texCoords;
+    const UVEntry   uvEntry;
 
   public:
     explicit Vertex(Vector4f         position,
-                    const TexCoords &texCoords = TexCoords());
+                    UVEntry uvEntry = UVEntry());
     ~Vertex() = default;
 
     const Vector4f  &getPosition() const { return position; }
-    const TexCoords &getTexCoords() const { return texCoords; }
+    const UVEntry   &getUVEntry() const { return uvEntry; }
   };
 } // namespace sge

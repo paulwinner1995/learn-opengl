@@ -21,7 +21,7 @@ namespace sge {
     const unsigned int texOffset = POS_LENGTH;
 
     unsigned int x = 0, y = x + 1, z = y + 1;
-    unsigned int s = texOffset, t = s + 1;
+    unsigned int u = texOffset, v = u + 1;
 
     for (const auto &vert : vertices) {
       // Populate vertex position data
@@ -33,12 +33,12 @@ namespace sge {
 
       x += step, y += step, z += step;
       // Populate texture coordinates data
-      const auto &tex = vert.getTexCoords();
+      const auto &tex = vert.getUVEntry();
 
-      buf[s] = tex.getS();
-      buf[t] = tex.getT();
+      buf[u] = tex.getU();
+      buf[v] = tex.getV();
 
-      s += step, t += step;
+      u += step, v += step;
     }
     // Populate indices
     unsigned int i = 0;

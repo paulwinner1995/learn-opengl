@@ -1,6 +1,6 @@
 #pragma once
 
-#include "SGE/Primitives/Vertex.h"
+#include "./Vertex.h"
 
 #include <initializer_list>
 #include <iostream>

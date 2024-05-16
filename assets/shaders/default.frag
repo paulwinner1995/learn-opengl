@@ -2,10 +2,10 @@
 
 out vec4 fragmentColor;
 
-in vec2 texCoord;
+in vec2 uv;
 
 uniform sampler2D tex0;
 
 void main() {
-  fragmentColor = texture(tex0, texCoord);
+  fragmentColor = texture(tex0, uv);
 }
