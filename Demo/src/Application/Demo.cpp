@@ -3,19 +3,18 @@
 #include "Action/UpdateMixFactor.h"
 #include "SGE/Geometry/BufferGeometry.h"
 #include "SGE/Input/Keys.h"
-#include "SGE/Math/Vector.h"
 #include "SGE/Primitives/TexCoords.h"
 #include "SGE/Primitives/Vertex.h"
 #include "SGE/Render/Renderer.h"
 #include "SGE/Texture/Texture.h"
 
 Demo::Demo() :
-    rectangle(
-        BufferGeometry({Vertex(Vector(-0.5f, 0.5f), TexCoords(0.0f, 1.0f)),
-                        Vertex(Vector(0.5f, 0.5f), TexCoords(1.0f, 1.0f)),
-                        Vertex(Vector(0.5f, -0.5f), TexCoords(1.0f)),
-                        Vertex(Vector(-0.5f, -0.5f))},
-                       {0, 1, 2, 0, 3, 2})),
+    rectangle(BufferGeometry(
+        {Vertex({-0.5f, 0.5f, 0.0f, 1.0f}, TexCoords(0.0f, 1.0f)),
+         Vertex({0.5f, 0.5f, 0.0f, 1.0f}, TexCoords(1.0f, 1.0f)),
+         Vertex({0.5f, -0.5f, 0.0f, 1.0f}, TexCoords(1.0f)),
+         Vertex({-0.5f, -0.5f, 0.0f, 1.0f})},
+        {0, 1, 2, 0, 3, 2})),
     material(MixTextureMaterial(Texture("assets/textures/woodBox.jpg"),
                                 Texture("assets/textures/smile.png", true),
                                 0.2f)) {

@@ -6,15 +6,15 @@
 namespace sge {
   class Vertex {
   private:
-    const Vector    position;
+    const Vector4f  position;
     const TexCoords texCoords;
 
   public:
-    explicit Vertex(const Vector    &position  = Vector(),
+    explicit Vertex(Vector4f         position,
                     const TexCoords &texCoords = TexCoords());
     ~Vertex() = default;
 
-    const Vector    &getPosition() const { return position; }
+    const Vector4f  &getPosition() const { return position; }
     const TexCoords &getTexCoords() const { return texCoords; }
   };
 } // namespace sge

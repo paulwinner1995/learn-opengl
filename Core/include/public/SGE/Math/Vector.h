@@ -1,16 +1,20 @@
 #pragma once
 
+#include <initializer_list>
+
 namespace sge {
+  template <unsigned int N, class T>
   class Vector {
   private:
-    float x, y, z;
-
+    T *data;
+    Vector();
   public:
-    Vector(float x = 0.0f, float y = 0.0f, float z = 0.0f);
-    ~Vector() {};
+    Vector(const std::initializer_list<T> &values);
+    Vector(Vector<N, T> && src) noexcept;
+    ~Vector();
 
-    float getX() const { return x; }
-    float getY() const { return y; }
-    float getZ() const { return z; }
+    T get(unsigned int n) const;
   };
+
+  using Vector4f = Vector<4, float>;
 } // namespace sge
