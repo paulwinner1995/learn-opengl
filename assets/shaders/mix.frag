@@ -2,12 +2,12 @@
 
 out vec4 fragmentColor;
 
-in vec2 texCoord;
+in vec2 uv;
 
 uniform sampler2D tex0;
 uniform sampler2D tex1;
 uniform float factor;
 
 void main() {
-  fragmentColor = mix(texture(tex0, texCoord), texture(tex1, vec2(-texCoord.x, texCoord.y)), factor);
+  fragmentColor = mix(texture(tex0, uv), texture(tex1, vec2(-uv.x, uv.y)), factor);
 }

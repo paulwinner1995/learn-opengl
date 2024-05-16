@@ -1,9 +1,6 @@
 #include "Application/Demo.h"
 #include "SGE/Application.h"
 
-#define KEY_DOWN 264
-#define KEY_UP 265
-
 using namespace sge;
 
 int main() {

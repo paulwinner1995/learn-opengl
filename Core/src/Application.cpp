@@ -7,8 +7,6 @@
 #include "SGE/Render/Renderer.h"
 #include "SGE/Window.h"
 
-#include <iostream>
-
 namespace sge {
 
   Application::Application(IApplicationListener &listener, const char *title,
@@ -28,6 +26,7 @@ namespace sge {
   }
 
   int Application::run() {
+    renderer->init();
     listener->onInit(*this);
     // Раскомментируйте следующую строку для отрисовки полигонов в режиме
     // каркаса glPolygonMode(GL_FRONT_AND_BACK, GL_LINE); Цикл рендеринга
