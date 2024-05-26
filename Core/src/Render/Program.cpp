@@ -52,7 +52,6 @@ namespace sge {
 
   void Program::setUniformVariable(const std::string &name, const Matrix4f &mat) const {
     glUniformMatrix4fv(getUniformLocation(name), 1, true,mat.getPointer());
-    std::cout << "ERROR: " << glGetError() << std::endl;
   }
 
   int Program::getUniformLocation(const std::string &name) const {
