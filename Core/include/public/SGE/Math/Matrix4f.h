@@ -22,10 +22,14 @@ namespace sge {
     explicit Matrix4f(float scalar = 1.0f);
     ~Matrix4f() = default;
 
-    Matrix4f& scale(const Vector3f &vec);
-    Matrix4f& trans(const Vector3f &vec);
+    Matrix4f    &operator*(const Matrix4f &mat);
+    Matrix4f    &operator=(const Matrix4f &mat);
+    Matrix4f    &operator*=(const Matrix4f &mat);
 
     const float *getPointer() const;
+
+    static Matrix4f *scale(const Vector3f &vec);
+    static Matrix4f *trans(const Vector3f &vec);
 
     friend std::ostream &operator<<(std::ostream &os, const Matrix4f &mat);
   };

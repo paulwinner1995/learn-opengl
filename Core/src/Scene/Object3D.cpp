@@ -18,12 +18,20 @@ namespace sge {
   Object3D::~Object3D() { std::cout << "Object3D::release" << std::endl; }
 
   Object3D &Object3D::trans(const sge::Vector3f &vec) {
-    local.trans(vec);
+    auto trans = Matrix4f::trans(vec);
+
+    local *= *trans;
+
+    delete trans;
     return *this;
   }
 
   Object3D &Object3D::scale(const sge::Vector3f &vec) {
-    local.scale(vec);
+    auto scale = Matrix4f::scale(vec);
+
+    local *= *scale;
+
+    delete scale;
     return *this;
   }
 

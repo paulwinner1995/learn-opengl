@@ -3,36 +3,77 @@
 #include "SGE/Math/Vector3f.h"
 
 namespace sge {
-  Matrix4f::Matrix4f(float scalar) {
-    for (int i = 0; i < M; i++) {
-      data[i][i] = scalar;
+  Matrix4f::Matrix4f(float scalar) :
+      data {{scalar, 0.0f, 0.0f, 0.0f},
+            {0.0f, scalar, 0.0f, 0.0f},
+            {0.0f, 0.0f, scalar, 0.0f},
+            {0.0f, 0.0f, 0.0f, scalar}} { }
+
+  Matrix4f &Matrix4f::operator*(const sge::Matrix4f &mat) {
+    auto A = data;
+    auto B = mat.data;
+
+    float temp;
+
+    for (int m = 0; m < M; m++) {
+      for (int n = 0; n < N; n++) {
+
+        temp = 0.0f;
+
+        for (int i = 0; i < 4; i++) {
+          temp += A[m][i] * B[i][n];
+        }
+
+        A[m][n] = temp;
+      }
     }
-    //    data[0][0] = scalar;
-    //    data[1][1] = scalar;
-    //    data[2][2] = scalar;
-    //    data[3][3] = scalar;
-  }
-
-  Matrix4f &Matrix4f::scale(const sge::Vector3f &vec) {
-    unsigned int m = 0, n = 0;
-
-    data[m][n]     = vec.getX();
-    data[++m][++n] = vec.getY();
-    data[++m][++n] = vec.getZ();
-    data[++m][++n] = 1.0f;
 
     return *this;
   }
 
-  Matrix4f &Matrix4f::trans(const sge::Vector3f &vec) {
-    unsigned int m = 0, n = N - 1;
+  Matrix4f &Matrix4f::operator=(const sge::Matrix4f &mat) {
+    // Self assignment check
+    if (this == &mat) {
+      return *this;
+    }
 
-    data[m][n]   = vec.getX();
-    data[++m][n] = vec.getY();
-    data[++m][n] = vec.getZ();
-    data[++m][n] = 1.0f;
+    auto A = data;
+    auto B = mat.data;
+
+    for (int m = 0; m < M; m++) {
+      for (int n = 0; n < N; n++) {
+        A[m][n] = B[m][n];
+      }
+    }
 
     return *this;
+  }
+
+  Matrix4f &Matrix4f::operator*=(const sge::Matrix4f &mat) {
+    return operator*(mat);
+  }
+
+  Matrix4f *Matrix4f::scale(const sge::Vector3f &vec) {
+    auto mat = new Matrix4f(1.0f);
+
+    mat->data[0][0] = vec.getX();
+    mat->data[1][1] = vec.getY();
+    mat->data[2][2] = vec.getZ();
+    mat->data[3][3] = 1.0f;
+
+    return mat;
+  }
+
+  Matrix4f *Matrix4f::trans(const sge::Vector3f &vec) {
+    auto mat = new Matrix4f(1.0f);
+    int  col = N - 1;
+
+    mat->data[0][col] = vec.getX();
+    mat->data[1][col] = vec.getY();
+    mat->data[2][col] = vec.getZ();
+    mat->data[3][col] = 1.0f;
+
+    return mat;
   }
 
   const float *Matrix4f::getPointer() const { return &(data[0][0]); }
@@ -41,8 +82,10 @@ namespace sge {
     os << "Matrix:" << std::endl;
 
     for (auto row : mat.data) {
+      os << "\t";
+
       for (unsigned int n = 0; n < Matrix4f::N; n++) {
-        os << "\t" << row[n] << ";";
+        os << row[n] << "; ";
       }
 
       os << std::endl;
