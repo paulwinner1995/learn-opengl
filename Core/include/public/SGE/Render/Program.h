@@ -1,6 +1,7 @@
 #pragma once
 
 #include "SGE/Render/Shader.h"
+#include "SGE/Math/Matrix4f.h"
 
 #include <string>
 
@@ -23,5 +24,9 @@ namespace sge {
 
     void setUniformVariable(const std::string &name, int value);
     void setUniformVariable(const std::string &name, float value);
+    void setUniformVariable(const std::string &name, const Matrix4f &mat) const;
+
+  private:
+    int getUniformLocation(const std::string &name) const;
   };
 } // namespace sge

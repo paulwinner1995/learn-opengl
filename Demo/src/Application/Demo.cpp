@@ -4,16 +4,17 @@
 #include "SGE/Geometry/BufferGeometry.h"
 #include "SGE/Geometry/Vertex.h"
 #include "SGE/Input/Keys.h"
+#include "SGE/Math/Vector3f.h"
 #include "SGE/Render/Renderer.h"
 #include "SGE/Texture/Texture.h"
 #include "SGE/Texture/UVEntry.h"
 
 Demo::Demo() :
     rectangle(BufferGeometry(
-        {Vertex({-0.5f, 0.5f, 0.0f, 1.0f}, UVEntry(0.0f, 1.0f)),
-         Vertex({0.5f, 0.5f, 0.0f, 1.0f}, UVEntry(1.0f, 1.0f)),
-         Vertex({0.5f, -0.5f, 0.0f, 1.0f}, UVEntry(1.0f)),
-         Vertex({-0.5f, -0.5f, 0.0f, 1.0f})},
+        {Vertex(Vector3f(-0.5f, 0.5f, 0.0f), UVEntry(0.0f, 1.0f)),
+         Vertex(Vector3f(0.5f, 0.5f, 0.0f), UVEntry(1.0f, 1.0f)),
+         Vertex(Vector3f(0.5f, -0.5f, 0.0f), UVEntry(1.0f)),
+         Vertex(Vector3f(-0.5f, -0.5f, 0.0f))},
         {0, 1, 2, 0, 3, 2})),
     material(MixTextureMaterial(Texture("assets/textures/woodBox.jpg"),
                                 Texture("assets/textures/smile.png", true),

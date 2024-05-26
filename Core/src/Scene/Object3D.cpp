@@ -2,18 +2,29 @@
 
 #include "SGE/Geometry/BufferGeometry.h"
 #include "SGE/Material/Material.h"
+#include "SGE/Render/Program.h"
 
 #include <iostream>
 
 namespace sge {
   Object3D::Object3D(BufferGeometry &geometry, Material &material) :
       geometry(&geometry),
-      material(&material) {
+      material(&material),
+      local(1.0f) {
     std::cout << "Object3D::constructor" << std::endl;
+    std::cout << local << std::endl;
   }
 
-  Object3D::~Object3D() {
-    std::cout << "Object3D::release" << std::endl;
+  Object3D::~Object3D() { std::cout << "Object3D::release" << std::endl; }
+
+  Object3D &Object3D::trans(const sge::Vector3f &vec) {
+    local.trans(vec);
+    return *this;
+  }
+
+  Object3D &Object3D::scale(const sge::Vector3f &vec) {
+    local.scale(vec);
+    return *this;
   }
 
   void Object3D::init() {
@@ -21,8 +32,10 @@ namespace sge {
     geometry->init();
   }
 
-  void Object3D::draw() const {
-    material->apply();
+  void Object3D::draw(Program &program) const {
+    program.apply();
+    program.setUniformVariable("model", local);
+    material->apply(program);
     geometry->draw();
   }
 } // namespace sge

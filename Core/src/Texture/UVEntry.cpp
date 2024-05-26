@@ -12,9 +12,4 @@ namespace sge {
     std::cout << "UVEntry::constructor::copy (" << u << ":" << v << ")"
               << std::endl;
   }
-
-  UVEntry::UVEntry(UVEntry &&source) noexcept : u {source.u}, v {source.v} {
-    std::cout << "UVEntry::constructor::move (" << u << ":" << v << ")"
-              << std::endl;
-  }
 } // namespace sge

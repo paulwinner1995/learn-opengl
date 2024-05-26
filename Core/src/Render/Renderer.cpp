@@ -5,11 +5,17 @@
 #include <glad/glad.h>
 
 namespace sge {
-  Renderer::Renderer() = default;
+  Renderer::Renderer() :
+      program(new Program("assets/shaders/default.vert",
+                          "assets/shaders/mix.frag")) { }
 
-  Renderer::~Renderer() = default;
+  Renderer::~Renderer() { delete program; }
 
-  void Renderer::render(const Object3D &object) { object.draw(); }
+  void Renderer::init() { program->init(); }
+
+  void Renderer::render(const Object3D &object) {
+    object.draw(*program);
+  }
 
   void Renderer::clearColorBuffer() { glClear(GL_COLOR_BUFFER_BIT); }
 

@@ -43,22 +43,25 @@ namespace sge {
   void Program::apply() const { glUseProgram(id); }
 
   void Program::setUniformVariable(const std::string &name, int value) {
-    int uniformLocation = glGetUniformLocation(id, name.c_str());
-
-    // TODO: Replace assert with exception
-    assert((uniformLocation != -1) &&
-           "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND");
-
-    glUniform1i(uniformLocation, value);
+    glUniform1i(getUniformLocation(name), value);
   }
 
   void Program::setUniformVariable(const std::string &name, float value) {
+    glUniform1f(getUniformLocation(name), value);
+  }
+
+  void Program::setUniformVariable(const std::string &name, const Matrix4f &mat) const {
+    glUniformMatrix4fv(getUniformLocation(name), 1, true,mat.getPointer());
+    std::cout << "ERROR: " << glGetError() << std::endl;
+  }
+
+  int Program::getUniformLocation(const std::string &name) const {
     int uniformLocation = glGetUniformLocation(id, name.c_str());
 
     // TODO: Replace assert with exception
     assert((uniformLocation != -1) &&
            "ERROR::SHADER::PROGRAM::UNIFORM_VARIABLE_NOT_FOUND");
 
-    glUniform1f(uniformLocation, value);
+    return uniformLocation;
   }
 } // namespace sge

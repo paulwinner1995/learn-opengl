@@ -1,7 +1,6 @@
 #pragma once
 
 #include "SGE/Material/Material.h"
-#include "SGE/Render/Program.h"
 #include "SGE/Texture/Texture.h"
 
 using namespace sge;
@@ -13,7 +12,6 @@ private:
 
   Texture tex0;
   Texture tex1;
-  Program program;
   float   factor;
 
 public:
@@ -21,7 +19,7 @@ public:
   ~MixTextureMaterial() override;
 
   void init() override;
-  void apply() override;
+  void apply(Program &program) override;
 
   float getFactor() const { return factor; }
   void  setFactor(float f) { factor = f; }

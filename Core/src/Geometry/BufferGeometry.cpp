@@ -27,9 +27,9 @@ namespace sge {
       // Populate vertex position data
       const auto &pos = vert.getPosition();
 
-      buf[x] = pos.get(0);
-      buf[y] = pos.get(1);
-      buf[z] = pos.get(2);
+      buf[x] = pos.getX();
+      buf[y] = pos.getY();
+      buf[z] = pos.getZ();
 
       x += step, y += step, z += step;
       // Populate texture coordinates data

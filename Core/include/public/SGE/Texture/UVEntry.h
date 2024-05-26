@@ -8,7 +8,6 @@ namespace sge {
   public:
     explicit UVEntry(float u = 0.0f, float v = 0.0f);
     UVEntry(const UVEntry &source);
-    UVEntry(UVEntry &&source) noexcept;
 
     ~UVEntry() = default;
 
