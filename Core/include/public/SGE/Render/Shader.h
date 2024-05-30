@@ -17,7 +17,7 @@ namespace sge {
     bool compiled    = false;
 
   public:
-    Shader(const Type type, const std::string &sourcePath);
+    Shader(Type type, const std::string &sourcePath);
     Shader(const Shader &src) = delete;
     ~Shader();
 

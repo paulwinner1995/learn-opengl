@@ -6,7 +6,7 @@
 #include <iostream>
 
 namespace sge {
-  Shader::Shader(const Shader::Type type, const std::string &sourcePath) :
+  Shader::Shader(Shader::Type type, const std::string &sourcePath) :
       type {type} {
     load(sourcePath);
     std::cout << "Shader::constructor" << std::endl;
