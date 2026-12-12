@@ -10,4 +10,4 @@ add_executable(demo ${HEADERS} ${SOURCES})
 target_link_libraries(demo PRIVATE core)
 target_include_directories(demo PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
 
-set_target_properties(demo PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/bin/)
+set_target_properties(demo PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/)
