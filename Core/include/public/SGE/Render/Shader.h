@@ -9,23 +9,19 @@ namespace sge {
     enum class Type { VERT, FRAG };
 
   private:
-    unsigned int id;
-    const Type   type;
-    std::string  sourceCode;
-
-    bool initialized = false;
-    bool compiled    = false;
+    unsigned int id = 0;
+    Type         type;
+    std::string  sourcePath;
 
   public:
     Shader(Type type, const std::string &sourcePath);
-    Shader(const Shader &src) = delete;
+    Shader(const Shader &src)         = delete;
+    Shader &operator=(const Shader &) = delete;
+    Shader(Shader &&src) noexcept;
+    Shader &operator=(Shader &&src) noexcept;
     ~Shader();
 
-    unsigned int get() const { return id; };
-    void         init();
+    unsigned int getId() const { return id; }
     void         compile();
-
-  private:
-    void load(const std::string &sourcePath);
   };
 } // namespace sge

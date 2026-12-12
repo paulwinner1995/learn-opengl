@@ -4,17 +4,50 @@
 
 #include <glad/glad.h>
 #include <iostream>
+#include <stdexcept>
 
 namespace sge {
   Shader::Shader(Shader::Type type, const std::string &sourcePath) :
-      type {type} {
-    load(sourcePath);
-    std::cout << "Shader::constructor" << std::endl;
+      type {type},
+      sourcePath {sourcePath} {
+    std::cout << "Shader::constructor::" << sourcePath << std::endl;
   }
 
-  void Shader::init() {
-    if (initialized) {
-      // TODO: Throw an error to prevent double initialization
+  Shader::Shader(Shader &&src) noexcept :
+      id {src.id},
+      type {src.type},
+      sourcePath {std::move(src.sourcePath)} {
+    // Обнуляем, чтобы исходный объект больше не владел GL-ресурсом
+    src.id = 0; 
+    std::cout << "Shader::moved::" << sourcePath << std::endl;
+  }
+
+  Shader &Shader::operator=(Shader &&src) noexcept {
+    if (this != &src) {
+      if (id != 0) {
+        glDeleteShader(id);
+      }
+      id         = src.id;
+      type       = src.type;
+      sourcePath = std::move(src.sourcePath);
+      // Обнуляем, чтобы исходный объект больше не владел GL-ресурсом
+      src.id     = 0;
+    }
+    return *this;
+  }
+
+  Shader::~Shader() {
+    if (id != 0) {
+      glDeleteShader(id);
+    }
+
+    std::cout << "Shader::released::" << sourcePath << std::endl;
+  }
+
+  void Shader::compile() {
+    if (id != 0) {
+      throw std::runtime_error("ERROR::SHADER::ALREADY_COMPILED::" +
+                               sourcePath);
     }
 
     switch (type) {
@@ -25,55 +58,33 @@ namespace sge {
         id = glCreateShader(GL_FRAGMENT_SHADER);
         break;
       default:
-        std::cerr << "ERROR::SHADER::UNSUPPORTED_SHADER_TYPE" << std::endl;
-        break;
+        throw std::runtime_error("ERROR::SHADER::UNSUPPORTED_SHADER_TYPE");
     }
 
-    initialized = true;
-  }
-
-  Shader::~Shader() {
-    if (initialized) {
-      glDeleteShader(id);
+    if (id == 0) {
+      throw std::runtime_error("ERROR::SHADER::CREATION_FAILED::" + sourcePath);
     }
 
-    std::cout << "Shader::released" << std::endl;
-  }
+    const std::string sourceCode = loadText(sourcePath);
+    const char       *rawCString = sourceCode.c_str();
 
-  void Shader::load(const std::string &sourcePath) {
-    sourceCode = loadText(sourcePath);
-  }
-
-  void Shader::compile() {
-    if (!initialized) {
-      // TODO: Throw an error to prevent compilation if not initialized
-    }
-
-    if (compiled) {
-      // TODO: Throw an error to prevent double compilation
-    }
-
-    const char *sc = sourceCode.c_str();
-
-    glShaderSource(id, 1, &sc, nullptr);
+    glShaderSource(id, 1, &rawCString, nullptr);
     glCompileShader(id);
 
     // Если есть ошибки компиляции, то выводим информацию о них
-    int success;
+    int   success;
+    GLint logLength = 0;
 
     glGetShaderiv(id, GL_COMPILE_STATUS, &success);
+    glGetShaderiv(id, GL_INFO_LOG_LENGTH, &logLength);
 
     if (!success) {
-      const int bufSize = 512;
-      char      errorDetail[bufSize];
+      std::string log(logLength, '\0');
 
-      glGetShaderInfoLog(id, bufSize, nullptr, errorDetail);
-      // TODO: Replace id with type
-      std::cerr << "ERROR::SHADER::" << id << "::COMPILATION_FAILED\n"
-                << errorDetail << std::endl;
-      // TODO: Throw an error
+      glGetShaderInfoLog(id, logLength, nullptr, log.data());
+      std::cerr << "ERROR::SHADER::COMPILATION_FAILED::" << sourcePath
+                << std::endl;
+      throw std::runtime_error(log);
     }
-
-    compiled = true;
   }
 } // namespace sge

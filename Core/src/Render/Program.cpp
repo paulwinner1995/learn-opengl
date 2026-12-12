@@ -19,10 +19,9 @@ namespace sge {
     id = glCreateProgram();
 
     for (auto &shader : {vert, frag}) {
-      shader->init();
       shader->compile();
 
-      glAttachShader(id, shader->get());
+      glAttachShader(id, shader->getId());
     }
 
     glLinkProgram(id);
