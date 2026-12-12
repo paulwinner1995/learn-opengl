@@ -4,8 +4,13 @@
 using namespace sge;
 
 int main() {
-  Demo        demo;
-  Application app(demo, "Learn OpenGL", 800, 600);
+  try {
+    Demo        demo;
+    Application app(demo, "Learn OpenGL", 800, 600);
 
-  return app.run();
+    return app.run();
+  } catch (const std::exception &err) {
+    std::cerr << "Fatal: " << err.what() << std::endl;
+    return EXIT_FAILURE;
+  }
 }
