@@ -7,11 +7,11 @@ namespace sge {
   private:
     GLFWwindow  *window;
     const char  *title;
-    unsigned int width;
-    unsigned int height;
+    int width;
+    int height;
 
   public:
-    Window(const char *title, unsigned int width, unsigned int height);
+    Window(const char *title, int width, int height);
     ~Window();
 
     void onFrameChange();

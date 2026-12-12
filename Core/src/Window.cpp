@@ -7,7 +7,7 @@
 #include <iostream>
 
 namespace sge {
-  Window::Window(const char *title, unsigned int width, unsigned int height) :
+  Window::Window(const char *title, int width, int height) :
       title(title),
       width(width),
       height(height) {
@@ -16,11 +16,15 @@ namespace sge {
 
   Window::~Window() {
     glfwDestroyWindow(window);
+    // Если будет несколько окон, то контекст будет убит для всех.
+    // В идеале вынести из деструктора окна.
     glfwTerminate();
   }
 
   void Window::init() {
-    glfwInit();
+    if (glfwInit() != GLFW_TRUE) {
+      throw std::runtime_error("Failed glfwInit");
+    }
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -31,12 +35,12 @@ namespace sge {
     window = glfwCreateWindow(width, height, title, nullptr, nullptr);
 
     if (window == nullptr) {
-      std::cerr << "Failed to create GLFW window" << std::endl;
       glfwTerminate();
-      // TODO: Throw and error
+      throw std::runtime_error("Failed to create GLFW window");
     }
 
     glfwMakeContextCurrent(window);
+    glfwSwapInterval(1);   // Enable V-Sync
     glfwSetWindowUserPointer(window, this);
     glfwSetFramebufferSizeCallback(window, [](GLFWwindow *ref, int width,
                                               int height) {
@@ -46,12 +50,16 @@ namespace sge {
 
     // glad: загрузка всех указателей на OpenGL-функции
     if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-      std::cerr << "Failed to initialize GLAD" << std::endl;
-      // TODO: Throw and error
+      throw std::runtime_error("Failed to initialize GLAD");
     }
   }
 
   void Window::onResize(int w, int h) {
+    if (h == 0) {
+      // Когда окно свернуто, значение высоты может быть 0. 
+      // При расчете перспективы может случиться деление на ноль и NaN в результате.
+      h = 1;
+    }
     this->width  = w;
     this->height = h;
 

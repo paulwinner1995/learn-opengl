@@ -19,8 +19,7 @@ namespace sge {
     std::vector<Button> buttons;
 
   public:
-    Application(IApplicationListener &listener, const char *title,
-                unsigned int width, unsigned int height);
+    Application(IApplicationListener &listener, const char *title, int width, int height);
     Application(const Application &src) = delete;
     Application(Application &&src)      = delete;
     ~Application();

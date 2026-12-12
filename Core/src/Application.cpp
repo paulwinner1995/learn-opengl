@@ -9,9 +9,7 @@
 
 namespace sge {
 
-  Application::Application(IApplicationListener &listener, const char *title,
-                           unsigned int width, unsigned int height) :
-      listener(&listener) {
+  Application::Application(IApplicationListener &listener, const char *title, int width, int height) : listener(&listener) {
     window      = new Window(title, width, height);
     renderer    = new Renderer();
     closeWindow = new CloseWindow(window);
