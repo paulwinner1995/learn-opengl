@@ -13,9 +13,9 @@ Demo::Demo() :
     rectangle(BufferGeometry(
         {Vertex(Vector3f(-0.5f, 0.5f, 0.0f), UVEntry(0.0f, 1.0f)),
          Vertex(Vector3f(0.5f, 0.5f, 0.0f), UVEntry(1.0f, 1.0f)),
-         Vertex(Vector3f(0.5f, -0.5f, 0.0f), UVEntry(1.0f)),
+         Vertex(Vector3f(0.5f, -0.5f, 0.0f), UVEntry(1.0f, 0.0f)),
          Vertex(Vector3f(-0.5f, -0.5f, 0.0f))},
-        {0, 1, 2, 0, 3, 2})),
+        {0, 1, 2, 2, 3, 0})),
     material(MixTextureMaterial(Texture("assets/textures/woodBox.jpg"),
                                 Texture("assets/textures/smile.png", true),
                                 0.2f)) {
